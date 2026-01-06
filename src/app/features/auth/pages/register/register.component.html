@@ -1,0 +1,121 @@
+<div class="register-container">
+  <!-- Header -->
+  <div class="auth-header">
+    <h2 class="auth-title">Create Account</h2>
+    <p class="auth-subtitle">Join us and start storing your files securely</p>
+  </div>
+
+  <!-- Register Form -->
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+    <!-- Username -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Username</mat-label>
+      <input
+        matInput
+        formControlName="username"
+        placeholder="Choose a username"
+        autocomplete="username">
+      <mat-icon matPrefix>person</mat-icon>
+      <mat-hint>3-50 characters, letters, numbers, and underscores only</mat-hint>
+      <mat-error *ngIf="registerForm.get('username')?.invalid">
+        {{ getErrorMessage('username') }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Email -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input
+        matInput
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+        autocomplete="email">
+      <mat-icon matPrefix>email</mat-icon>
+      <mat-error *ngIf="registerForm.get('email')?.invalid">
+        {{ getErrorMessage('email') }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Password -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        [type]="hidePassword ? 'password' : 'text'"
+        formControlName="password"
+        placeholder="Create a strong password"
+        autocomplete="new-password">
+      <mat-icon matPrefix>lock</mat-icon>
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="togglePasswordVisibility('password')">
+        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-hint>Minimum 6 characters with uppercase, lowercase, and number</mat-hint>
+      <mat-error *ngIf="registerForm.get('password')?.invalid">
+        {{ getErrorMessage('password') }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Confirm Password -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Confirm Password</mat-label>
+      <input
+        matInput
+        [type]="hideConfirmPassword ? 'password' : 'text'"
+        formControlName="confirmPassword"
+        placeholder="Re-enter your password"
+        autocomplete="new-password">
+      <mat-icon matPrefix>lock</mat-icon>
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="togglePasswordVisibility('confirmPassword')">
+        <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-error *ngIf="registerForm.get('confirmPassword')?.invalid || registerForm.hasError('passwordMismatch')">
+        {{ getErrorMessage('confirmPassword') }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Terms & Conditions -->
+    <div class="terms-checkbox">
+      <mat-checkbox formControlName="acceptTerms" color="primary">
+        I agree to the
+        <a href="#" class="terms-link">Terms of Service</a>
+        and
+        <a href="#" class="terms-link">Privacy Policy</a>
+      </mat-checkbox>
+      <mat-error *ngIf="registerForm.get('acceptTerms')?.invalid && registerForm.get('acceptTerms')?.touched">
+        You must accept the terms and conditions
+      </mat-error>
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      class="submit-button"
+      [disabled]="isLoading">
+      <span *ngIf="!isLoading">Create Account</span>
+      <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+    </button>
+
+    <!-- Divider -->
+    <div class="divider">
+      <span>or</span>
+    </div>
+
+    <!-- Login Link -->
+    <div class="auth-footer">
+      <p>Already have an account?
+        <a routerLink="/auth/login" class="auth-link">Sign In</a>
+      </p>
+    </div>
+  </form>
+</div>

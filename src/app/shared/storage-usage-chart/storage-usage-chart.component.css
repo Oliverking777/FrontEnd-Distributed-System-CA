@@ -1,0 +1,159 @@
+/* src/app/shared/components/storage-usage-chart/storage-usage-chart.component.scss */
+
+.storage-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+
+.chart-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.progress-ring-circle {
+  transition: stroke-dasharray 0.5s ease, stroke 0.3s ease;
+}
+
+.chart-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.usage-percent {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.usage-label {
+  font-size: 14px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.storage-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border-radius: 6px;
+}
+
+.detail-label {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+}
+
+.quota-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #fff3e0;
+  border: 1px solid #ff9800;
+  border-radius: 6px;
+  color: #f57c00;
+  font-weight: 600;
+  font-size: 13px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Size Variants */
+.chart-small {
+  .chart-container {
+    width: 120px;
+    height: 120px;
+  }
+
+  .usage-percent {
+    font-size: 24px;
+  }
+
+  .usage-label {
+    font-size: 11px;
+  }
+}
+
+.chart-medium {
+  .chart-container {
+    width: 180px;
+    height: 180px;
+  }
+
+  .usage-percent {
+    font-size: 32px;
+  }
+
+  .usage-label {
+    font-size: 13px;
+  }
+}
+
+.chart-large {
+  .chart-container {
+    width: 240px;
+    height: 240px;
+  }
+
+  .usage-percent {
+    font-size: 42px;
+  }
+
+  .usage-label {
+    font-size: 16px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .storage-chart {
+    padding: 16px;
+  }
+
+  .chart-large .chart-container {
+    width: 180px;
+    height: 180px;
+  }
+
+  .chart-large .usage-percent {
+    font-size: 32px;
+  }
+}

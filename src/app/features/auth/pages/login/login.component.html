@@ -1,0 +1,82 @@
+
+<div class="login-container">
+  <!-- Header -->
+  <div class="auth-header">
+    <h2 class="auth-title">Welcome Back</h2>
+    <p class="auth-subtitle">Sign in to your account</p>
+  </div>
+
+  <!-- Login Form -->
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+    <!-- Username or Email -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Username or Email</mat-label>
+      <input
+        matInput
+        formControlName="usernameOrEmail"
+        placeholder="Enter your username or email"
+        autocomplete="username">
+      <mat-icon matPrefix>person</mat-icon>
+      <mat-error *ngIf="loginForm.get('usernameOrEmail')?.invalid">
+        {{ getErrorMessage('usernameOrEmail') }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Password -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        [type]="hidePassword ? 'password' : 'text'"
+        formControlName="password"
+        placeholder="Enter your password"
+        autocomplete="current-password">
+      <mat-icon matPrefix>lock</mat-icon>
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="togglePasswordVisibility()"
+        [attr.aria-label]="'Hide password'"
+        [attr.aria-pressed]="hidePassword">
+        <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-error *ngIf="loginForm.get('password')?.invalid">
+        {{ getErrorMessage('password') }}
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Remember Me & Forgot Password -->
+    <div class="form-options">
+      <mat-checkbox formControlName="rememberMe" color="primary">
+        Remember me
+      </mat-checkbox>
+      <a routerLink="/auth/forgot-password" class="forgot-password-link">
+        Forgot Password?
+      </a>
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      class="submit-button"
+      [disabled]="isLoading">
+      <span *ngIf="!isLoading">Sign In</span>
+      <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+    </button>
+
+    <!-- Divider -->
+    <div class="divider">
+      <span>or</span>
+    </div>
+
+    <!-- Register Link -->
+    <div class="auth-footer">
+      <p>Don't have an account?
+        <a routerLink="/auth/register" class="auth-link">Sign Up</a>
+      </p>
+    </div>
+  </form>
+</div>

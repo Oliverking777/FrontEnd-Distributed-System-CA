@@ -1,0 +1,100 @@
+<div class="public-layout">
+  <!-- Public Navbar -->
+  <mat-toolbar color="primary" class="public-navbar">
+    <div class="navbar-container">
+      <!-- Logo -->
+      <a routerLink="/home" class="logo-link">
+        <mat-icon class="logo-icon">cloud</mat-icon>
+        <span class="app-name">{{ appName }}</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links">
+        <a
+          *ngFor="let link of navLinks"
+          mat-button
+          [routerLink]="link.route"
+          [fragment]="link.fragment"
+          routerLinkActive="active"
+          class="nav-link">
+          {{ link.label }}
+        </a>
+      </nav>
+
+      <!-- Auth Buttons -->
+      <div class="auth-buttons">
+        <button mat-button routerLink="/auth/login" class="login-button">
+          Login
+        </button>
+        <button mat-raised-button color="accent" routerLink="/auth/register">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button mat-icon-button class="mobile-menu-button">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <!-- Main Content -->
+  <main class="public-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="public-footer">
+    <div class="footer-container">
+      <!-- Footer Columns -->
+      <div class="footer-columns">
+        <!-- Company Info -->
+        <div class="footer-column">
+          <h3 class="footer-title">
+            <mat-icon>cloud</mat-icon>
+            {{ appName }}
+          </h3>
+          <p class="footer-description">
+            Secure, distributed, and reliable cloud storage solution
+            for individuals and businesses.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h4 class="column-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/about">About</a></li>
+            <li><a routerLink="/auth/register">Sign Up</a></li>
+            <li><a routerLink="/auth/login">Login</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="footer-column">
+          <h4 class="column-title">Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+          <h4 class="column-title">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:support@example.com">support@example.com</a></li>
+            <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>&copy; {{ currentYear }} {{ appName }}. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>

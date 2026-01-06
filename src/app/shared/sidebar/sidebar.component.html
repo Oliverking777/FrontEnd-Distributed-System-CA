@@ -1,0 +1,34 @@
+<div class="sidebar" [class.sidebar-open]="isOpen">
+  <!-- User Menu Section -->
+  <div class="sidebar-section">
+    <h3 class="sidebar-section-title">User Menu</h3>
+    <mat-nav-list>
+      <a
+        mat-list-item
+        *ngFor="let item of userMenuItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="sidebar-item">
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    </mat-nav-list>
+  </div>
+
+  <!-- Admin Menu Section (Only for Admins) -->
+  <div class="sidebar-section" *ngIf="isAdmin">
+    <mat-divider></mat-divider>
+    <h3 class="sidebar-section-title">Admin Menu</h3>
+    <mat-nav-list>
+      <a
+        mat-list-item
+        *ngFor="let item of adminMenuItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="sidebar-item admin-item">
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    </mat-nav-list>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<!-- src/app/shared/components/storage-usage-chart/storage-usage-chart.component.html -->
+
+<div class="storage-chart" [ngClass]="getSizeClass()">
+  <div class="chart-container">
+    <!-- SVG Circle Chart -->
+    <svg class="progress-ring" viewBox="0 0 100 100">
+      <!-- Background Circle -->
+      <circle
+        class="progress-ring-background"
+        cx="50"
+        cy="50"
+        r="45"
+        fill="none"
+        stroke="#e0e0e0"
+        stroke-width="10"
+      />
+
+      <!-- Progress Circle -->
+      <circle
+        class="progress-ring-circle"
+        cx="50"
+        cy="50"
+        r="45"
+        fill="none"
+        [attr.stroke]="strokeColor"
+        stroke-width="10"
+        [attr.stroke-dasharray]="getStrokeDasharray()"
+        stroke-linecap="round"
+        transform="rotate(-90 50 50)"
+      />
+    </svg>
+
+    <!-- Center Content -->
+    <div class="chart-content">
+      <div class="usage-percent">{{ usedPercent | number:'1.0-0' }}%</div>
+      <div class="usage-label">Used</div>
+    </div>
+  </div>
+
+  <!-- Storage Details -->
+  <div class="storage-details" *ngIf="quotaInfo">
+    <div class="detail-row">
+      <span class="detail-label">Used:</span>
+      <span class="detail-value">{{ quotaInfo.usedSpaceFormatted }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Available:</span>
+      <span class="detail-value">{{ quotaInfo.availableSpaceFormatted }}</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Total:</span>
+      <span class="detail-value">{{ quotaInfo.allocatedSpaceFormatted }}</span>
+    </div>
+
+    <!-- Quota Exceeded Warning -->
+    <div class="quota-warning" *ngIf="quotaInfo.quotaExceeded">
+      <mat-icon>warning</mat-icon>
+      <span>Quota Exceeded!</span>
+    </div>
+  </div>
+</div>

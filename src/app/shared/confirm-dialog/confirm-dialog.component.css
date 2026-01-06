@@ -1,0 +1,62 @@
+/* src/app/shared/components/confirm-dialog/confirm-dialog.component.scss */
+
+.confirm-dialog {
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 24px 24px 16px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #333;
+
+  .title-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: #ff9800;
+  }
+}
+
+.dialog-content {
+  padding: 16px 24px !important;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.cancel-button {
+  min-width: 80px;
+}
+
+.confirm-button {
+  min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .confirm-dialog {
+    min-width: 300px;
+  }
+
+  .dialog-title {
+    font-size: 18px;
+  }
+}
