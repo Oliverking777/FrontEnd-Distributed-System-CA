@@ -1,0 +1,175 @@
+<div class="profile-page">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading profile...</p>
+  </div>
+
+  <!-- Profile Content -->
+  <div *ngIf="!isLoading && userProfile" class="profile-content">
+    <!-- Profile Header -->
+    <mat-card class="profile-header-card">
+      <div class="profile-header">
+        <div class="avatar-section">
+          <div class="avatar">
+            <mat-icon>account_circle</mat-icon>
+          </div>
+          <div class="user-info">
+            <h1 class="username">{{ userProfile.username }}</h1>
+            <p class="email">{{ userProfile.email }}</p>
+            <div class="badges">
+              <mat-chip [color]="getRoleBadgeColor()">
+                <mat-icon>{{ userProfile.role === 'ADMIN' ? 'admin_panel_settings' : 'person' }}</mat-icon>
+                {{ userProfile.role }}
+              </mat-chip>
+              <mat-chip [style.background-color]="getAccountStatusColor()" class="status-chip">
+                <mat-icon>{{ userProfile.isActive ? 'check_circle' : 'cancel' }}</mat-icon>
+                {{ getAccountStatusText() }}
+              </mat-chip>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button mat-raised-button color="primary" routerLink="/dashboard/settings">
+            <mat-icon>edit</mat-icon>
+            Edit Profile
+          </button>
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Account Details -->
+    <div class="content-grid">
+      <!-- Account Information -->
+      <mat-card class="info-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>info</mat-icon>
+            Account Information
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="info-label">
+                <mat-icon>badge</mat-icon>
+                Username
+              </span>
+              <span class="info-value">{{ userProfile.username }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">
+                <mat-icon>email</mat-icon>
+                Email
+              </span>
+              <span class="info-value">{{ userProfile.email }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">
+                <mat-icon>shield</mat-icon>
+                Role
+              </span>
+              <span class="info-value">{{ userProfile.role }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">
+                <mat-icon>calendar_today</mat-icon>
+                Member Since
+              </span>
+              <span class="info-value">{{ userProfile.createdAt | date:'mediumDate' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">
+                <mat-icon>update</mat-icon>
+                Last Updated
+              </span>
+              <span class="info-value">{{ userProfile.updatedAt | date:'medium' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Storage Quota -->
+      <mat-card class="storage-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>pie_chart</mat-icon>
+            Storage Quota
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <app-storage-usage-chart
+            [quotaInfo]="userProfile.storageQuota"
+            size="medium">
+          </app-storage-usage-chart>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Statistics -->
+    <mat-card class="statistics-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>bar_chart</mat-icon>
+          Activity Statistics
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-box" *ngFor="let stat of activityData">
+            <div class="stat-icon">
+              <mat-icon>{{ stat.icon }}</mat-icon>
+            </div>
+            <div class="stat-info">
+              <h3>{{ stat.value }}</h3>
+              <p>{{ stat.label }}</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Recent Activity -->
+    <mat-card class="activity-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>history</mat-icon>
+          Recent Activity
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-icon upload">
+              <mat-icon>upload_file</mat-icon>
+            </div>
+            <div class="activity-details">
+              <p class="activity-title">Last Upload</p>
+              <p class="activity-time">{{ formatDate(userProfile.statistics.lastUploadAt) }}</p>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon login">
+              <mat-icon>login</mat-icon>
+            </div>
+            <div class="activity-details">
+              <p class="activity-title">Last Login</p>
+              <p class="activity-time">{{ formatDate(userProfile.statistics.lastLoginAt) }}</p>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon files">
+              <mat-icon>folder</mat-icon>
+            </div>
+            <div class="activity-details">
+              <p class="activity-title">Total Files</p>
+              <p class="activity-time">{{ userProfile.statistics.totalFiles }} files stored</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

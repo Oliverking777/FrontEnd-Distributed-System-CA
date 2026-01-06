@@ -31,7 +31,7 @@ import { PasswordResetRequest } from '../../../../core/models/auth.model';
     MatProgressSpinnerModule
   ],
   templateUrl: './forgot-password.component.html',
-  styleUrls: ['./forgot-password.component.scss']
+  styleUrls: ['./forgot-password.component.css']
 })
 export class ForgotPasswordComponent implements OnInit {
   forgotPasswordForm!: FormGroup;

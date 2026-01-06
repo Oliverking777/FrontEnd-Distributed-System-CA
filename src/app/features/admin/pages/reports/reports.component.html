@@ -1,0 +1,243 @@
+<div class="reports-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>System Reports</h1>
+      <p>Generate comprehensive system reports</p>
+    </div>
+  </div>
+
+  <!-- Report Generator -->
+  <mat-card class="generator-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>assessment</mat-icon>
+        Generate New Report
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="reportForm" (ngSubmit)="onGenerateReport()">
+        <div class="form-grid">
+          <!-- Report Type -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Report Type</mat-label>
+            <mat-select formControlName="reportType">
+              <mat-option *ngFor="let type of reportTypes" [value]="type.value">
+                {{ type.label }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>category</mat-icon>
+            <mat-error *ngIf="reportForm.get('reportType')?.invalid">
+              {{ getFormError('reportType') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Date Range -->
+          <mat-form-field appearance="outline">
+            <mat-label>Start Date</mat-label>
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate">
+            <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+            <mat-icon matPrefix>date_range</mat-icon>
+            <mat-error *ngIf="reportForm.get('startDate')?.invalid">
+              {{ getFormError('startDate') }}
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>End Date</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate">
+            <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+            <mat-icon matPrefix>date_range</mat-icon>
+            <mat-error *ngIf="reportForm.get('endDate')?.invalid">
+              {{ getFormError('endDate') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Metrics Selection -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Include Metrics</mat-label>
+            <mat-select formControlName="includeMetrics" multiple>
+              <mat-option *ngFor="let metric of availableMetrics" [value]="metric">
+                {{ metric | titlecase }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>tune</mat-icon>
+            <mat-hint>Select metrics to include in the report</mat-hint>
+            <mat-error *ngIf="reportForm.get('includeMetrics')?.invalid">
+              {{ getFormError('includeMetrics') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Format -->
+          <mat-form-field appearance="outline">
+            <mat-label>Format</mat-label>
+            <mat-select formControlName="format">
+              <mat-option *ngFor="let format of formatOptions" [value]="format.value">
+                {{ format.label }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>description</mat-icon>
+            <mat-error *ngIf="reportForm.get('format')?.invalid">
+              {{ getFormError('format') }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="reportForm.invalid || isGenerating">
+            <mat-icon *ngIf="!isGenerating">play_arrow</mat-icon>
+            <mat-spinner *ngIf="isGenerating" diameter="20"></mat-spinner>
+            <span *ngIf="!isGenerating">Generate Report</span>
+            <span *ngIf="isGenerating">Generating...</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Generated Report Preview -->
+  <mat-card class="report-preview-card" *ngIf="generatedReport">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>article</mat-icon>
+        Generated Report
+      </mat-card-title>
+      <button mat-icon-button (click)="onClearReport()" matTooltip="Clear">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="report-info">
+        <div class="info-row">
+          <span class="label">Report ID:</span>
+          <span class="value">{{ generatedReport.reportId }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Report Type:</span>
+          <span class="value">{{ generatedReport.reportType }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Generated At:</span>
+          <span class="value">{{ generatedReport.generatedAt | date:'medium' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="label">Period:</span>
+          <span class="value">
+            {{ generatedReport.periodStart | date:'short' }} -
+            {{ generatedReport.periodEnd | date:'short' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Report Summary -->
+      <div class="report-summary">
+        <h4>Report Summary</h4>
+        <div class="summary-grid">
+          <div class="summary-item" *ngIf="generatedReport.data.users">
+            <mat-icon>people</mat-icon>
+            <div>
+              <h5>{{ generatedReport.data.users.totalUsers }}</h5>
+              <p>Total Users</p>
+            </div>
+          </div>
+          <div class="summary-item" *ngIf="generatedReport.data.files">
+            <mat-icon>folder</mat-icon>
+            <div>
+              <h5>{{ generatedReport.data.files.totalFiles }}</h5>
+              <p>Total Files</p>
+            </div>
+          </div>
+          <div class="summary-item" *ngIf="generatedReport.data.storage">
+            <mat-icon>storage</mat-icon>
+            <div>
+              <h5>{{ generatedReport.data.storage.usedStorageFormatted }}</h5>
+              <p>Storage Used</p>
+            </div>
+          </div>
+          <div class="summary-item" *ngIf="generatedReport.data.transfers">
+            <mat-icon>swap_horiz</mat-icon>
+            <div>
+              <h5>{{ generatedReport.data.transfers.totalTransfers }}</h5>
+              <p>Total Transfers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insights -->
+      <div class="insights-section" *ngIf="generatedReport?.data?.insights?.length && generatedReport.data.insights.length > 0">
+        <h4>Key Insights</h4>
+        <ul class="insights-list">
+          <li *ngFor="let insight of generatedReport.data.insights">
+            <mat-icon>lightbulb</mat-icon>
+            <span>{{ insight }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="recommendations-section" *ngIf="generatedReport?.data?.recommendations?.length && generatedReport.data.recommendations.length > 0">
+        <ul class="recommendations-list">
+          <li *ngFor="let recommendation of generatedReport.data.recommendations">
+            <mat-icon>recommend</mat-icon>
+            <span>{{ recommendation }}</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Download Button -->
+      <div class="download-action">
+        <button
+          mat-raised-button
+          color="accent"
+          (click)="onDownloadReport(generatedReport)">
+          <mat-icon>download</mat-icon>
+          Download Full Report
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Reports History -->
+  <mat-card class="history-card" *ngIf="reportsHistory.length > 0">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>history</mat-icon>
+        Recent Reports ({{ reportsHistory.length }})
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="history-list">
+        <div class="history-item" *ngFor="let report of reportsHistory">
+          <div class="history-info">
+            <mat-icon>article</mat-icon>
+            <div>
+              <h4>{{ report.reportType }} Report</h4>
+              <p>{{ report.generatedAt | date:'medium' }}</p>
+              <span class="period">
+                {{ report.periodStart | date:'short' }} - {{ report.periodEnd | date:'short' }}
+              </span>
+            </div>
+          </div>
+          <button
+            mat-icon-button
+            color="primary"
+            (click)="onDownloadReport(report)"
+            matTooltip="Download">
+            <mat-icon>download</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -21,7 +21,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatIconModule
   ],
   templateUrl: './auth-layout.component.html',
-  styleUrls: ['./auth-layout.component.scss']
+  styleUrls: ['./auth-layout.component.css']
 })
 export class AuthLayoutComponent {
   appName = 'Distributed Cloud Storage';

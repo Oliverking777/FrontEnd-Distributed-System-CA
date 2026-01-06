@@ -64,8 +64,6 @@ import { DragDropDirective } from './directives/drag-drop.directive';
 
     // Pipes
     FileSizePipe,
-    TimeAgoPipe,
-    TruncatePipe,
 
     // Directives
     DragDropDirective
@@ -163,8 +161,7 @@ import { DragDropDirective } from './directives/drag-drop.directive';
 
     // Pipes
     FileSizePipe,
-    TimeAgoPipe,
-    TruncatePipe,
+    
 
     // Directives
     DragDropDirective

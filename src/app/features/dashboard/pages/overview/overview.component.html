@@ -1,0 +1,134 @@
+<!-- src/app/features/dashboard/pages/overview/overview.component.html -->
+
+<div class="overview-page">
+  <!-- Welcome Header -->
+  <div class="welcome-header">
+    <div class="welcome-text">
+      <h1 class="welcome-title">Welcome back, {{ userProfile?.username }}!</h1>
+      <p class="welcome-subtitle">Here's what's happening with your storage today</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <div class="stat-icon" style="background: #e3f2fd;">
+        <mat-icon style="color: #2196f3;">folder</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ userProfile?.statistics?.totalFiles || 0 }}</h3>
+        <p class="stat-label">Total Files</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon" style="background: #e8f5e9;">
+        <mat-icon style="color: #4caf50;">cloud_upload</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ userProfile?.statistics?.totalUploads || 0 }}</h3>
+        <p class="stat-label">Total Uploads</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon" style="background: #fff3e0;">
+        <mat-icon style="color: #ff9800;">cloud_download</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ userProfile?.statistics?.totalDownloads || 0 }}</h3>
+        <p class="stat-label">Total Downloads</p>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon" style="background: #f3e5f5;">
+        <mat-icon style="color: #9c27b0;">check_circle</mat-icon>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ userProfile?.statistics?.activeFiles || 0 }}</h3>
+        <p class="stat-label">Active Files</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="content-grid">
+    <!-- Storage Usage Chart -->
+    <mat-card class="storage-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>pie_chart</mat-icon>
+          Storage Usage
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <app-storage-usage-chart
+          [quotaInfo]="userProfile?.storageQuota"
+          size="large">
+        </app-storage-usage-chart>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Quick Actions -->
+    <mat-card class="quick-actions-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>bolt</mat-icon>
+          Quick Actions
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="quick-actions-grid">
+          <button
+            mat-raised-button
+            *ngFor="let action of quickActions"
+            [routerLink]="action.route"
+            class="quick-action-button"
+            [style.background-color]="action.color">
+            <mat-icon>{{ action.icon }}</mat-icon>
+            <span>{{ action.label }}</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Recent Files -->
+  <mat-card class="recent-files-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>history</mat-icon>
+        Recent Files
+      </mat-card-title>
+      <button mat-button routerLink="/dashboard/files" class="view-all-button">
+        View All
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="isLoading" class="loading-state">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading recent files...</p>
+      </div>
+
+      <div *ngIf="!isLoading && recentFiles.length === 0" class="empty-state">
+        <mat-icon>cloud_off</mat-icon>
+        <h3>No Files Yet</h3>
+        <p>Upload your first file to get started</p>
+        <button mat-raised-button color="primary" routerLink="/dashboard/upload">
+          Upload File
+        </button>
+      </div>
+
+      <div *ngIf="!isLoading && recentFiles.length > 0" class="files-grid">
+        <app-file-card
+          *ngFor="let file of recentFiles"
+          [file]="file"
+          [showActions]="true"
+          (download)="onDownloadFile($event)">
+        </app-file-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

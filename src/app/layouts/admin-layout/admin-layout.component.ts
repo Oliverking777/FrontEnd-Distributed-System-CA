@@ -19,7 +19,7 @@ import { SharedModule } from '../../shared/shared.module';
     SharedModule
   ],
   templateUrl: './admin-layout.component.html',
-  styleUrls: ['./admin-layout.component.scss']
+  styleUrls: ['./admin-layout.component.css']
 })
 export class AdminLayoutComponent {
   sidenavOpened = true;

@@ -1,0 +1,195 @@
+<div class="settings-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Account Settings</h1>
+    <p>Manage your account preferences and security</p>
+  </div>
+
+  <!-- Settings Content -->
+  <div class="settings-content">
+    <!-- Account Information -->
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>person</mat-icon>
+          Account Information
+        </mat-card-title>
+        <mat-card-subtitle>Update your account details</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="accountForm" (ngSubmit)="onUpdateAccount()">
+          <!-- Username (Read-only) -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Username</mat-label>
+            <input
+              matInput
+              [value]="userProfile?.username"
+              readonly>
+            <mat-icon matPrefix>badge</mat-icon>
+            <mat-hint>Username cannot be changed</mat-hint>
+          </mat-form-field>
+
+          <!-- Email -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email Address</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email">
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-error *ngIf="accountForm.get('email')?.invalid">
+              {{ getFormError(accountForm, 'email') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Role (Read-only) -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Role</mat-label>
+            <input
+              matInput
+              [value]="userProfile?.role"
+              readonly>
+            <mat-icon matPrefix>shield</mat-icon>
+          </mat-form-field>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="accountForm.invalid || isUpdatingAccount">
+              <mat-icon *ngIf="!isUpdatingAccount">save</mat-icon>
+              <mat-spinner *ngIf="isUpdatingAccount" diameter="20"></mat-spinner>
+              <span *ngIf="!isUpdatingAccount">Save Changes</span>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Change Password -->
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>lock</mat-icon>
+          Change Password
+        </mat-card-title>
+        <mat-card-subtitle>Update your password to keep your account secure</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()">
+          <!-- Current Password -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Current Password</mat-label>
+            <input
+              matInput
+              [type]="hideCurrentPassword ? 'password' : 'text'"
+              formControlName="currentPassword"
+              placeholder="Enter current password">
+            <mat-icon matPrefix>lock</mat-icon>
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hideCurrentPassword = !hideCurrentPassword">
+              <mat-icon>{{ hideCurrentPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="passwordForm.get('currentPassword')?.invalid">
+              {{ getFormError(passwordForm, 'currentPassword') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- New Password -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>New Password</mat-label>
+            <input
+              matInput
+              [type]="hideNewPassword ? 'password' : 'text'"
+              formControlName="newPassword"
+              placeholder="Enter new password">
+            <mat-icon matPrefix>lock_reset</mat-icon>
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hideNewPassword = !hideNewPassword">
+              <mat-icon>{{ hideNewPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-hint>Minimum 6 characters with uppercase, lowercase, and number</mat-hint>
+            <mat-error *ngIf="passwordForm.get('newPassword')?.invalid">
+              {{ getFormError(passwordForm, 'newPassword') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Confirm Password -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm New Password</mat-label>
+            <input
+              matInput
+              [type]="hideConfirmPassword ? 'password' : 'text'"
+              formControlName="confirmPassword"
+              placeholder="Re-enter new password">
+            <mat-icon matPrefix>lock_check</mat-icon>
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hideConfirmPassword = !hideConfirmPassword">
+              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="passwordForm.get('confirmPassword')?.invalid || passwordForm.hasError('passwordMismatch')">
+              {{ getFormError(passwordForm, 'confirmPassword') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="passwordForm.invalid || isChangingPassword">
+              <mat-icon *ngIf="!isChangingPassword">key</mat-icon>
+              <mat-spinner *ngIf="isChangingPassword" diameter="20"></mat-spinner>
+              <span *ngIf="!isChangingPassword">Change Password</span>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Danger Zone -->
+    <mat-card class="settings-card danger-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>warning</mat-icon>
+          Danger Zone
+        </mat-card-title>
+        <mat-card-subtitle>Irreversible actions</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="danger-content">
+          <div class="danger-info">
+            <h3>Deactivate Account</h3>
+            <p>
+              Once you deactivate your account, there is no going back.
+              All your files will be permanently deleted. Please be certain.
+            </p>
+          </div>
+          <button
+            mat-raised-button
+            color="warn"
+            (click)="onDeactivateAccount()">
+            <mat-icon>delete_forever</mat-icon>
+            Deactivate Account
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

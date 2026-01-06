@@ -1,0 +1,50 @@
+<div class="not-found-container">
+  <div class="not-found-content">
+    <!-- 404 Icon -->
+    <div class="error-icon">
+      <mat-icon>cloud_off</mat-icon>
+    </div>
+
+    <!-- 404 Title -->
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">Page Not Found</h2>
+    <p class="error-message">
+      Oops! The page you're looking for doesn't exist or has been moved.
+    </p>
+
+    <!-- Actions -->
+    <div class="error-actions">
+      <button mat-raised-button color="primary" (click)="goHome()">
+        <mat-icon>home</mat-icon>
+        Go to Home
+      </button>
+      <button mat-stroked-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Go Back
+      </button>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="quick-links">
+      <p class="quick-links-title">You might be looking for:</p>
+      <div class="links-grid">
+        <a routerLink="/home" class="quick-link">
+          <mat-icon>home</mat-icon>
+          <span>Home</span>
+        </a>
+        <a routerLink="/about" class="quick-link">
+          <mat-icon>info</mat-icon>
+          <span>About</span>
+        </a>
+        <a routerLink="/auth/login" class="quick-link">
+          <mat-icon>login</mat-icon>
+          <span>Login</span>
+        </a>
+        <a routerLink="/auth/register" class="quick-link">
+          <mat-icon>person_add</mat-icon>
+          <span>Sign Up</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

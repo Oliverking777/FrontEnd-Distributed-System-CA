@@ -1,0 +1,107 @@
+<div class="home-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Secure Cloud Storage<br>
+          <span class="highlight">Made Simple</span>
+        </h1>
+        <p class="hero-subtitle">
+          Store, share, and access your files from anywhere with our distributed
+          cloud storage system. Fast, secure, and reliable.
+        </p>
+        <div class="hero-actions">
+          <button mat-raised-button color="primary" routerLink="/auth/register" class="cta-button">
+            Get Started Free
+          </button>
+          <button mat-stroked-button routerLink="/about" class="secondary-button">
+            Learn More
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <mat-icon class="hero-icon">cloud_queue</mat-icon>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-item" *ngFor="let stat of stats">
+        <h3 class="stat-value">{{ stat.value }}</h3>
+        <p class="stat-label">{{ stat.label }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <p class="section-subtitle">
+          Powerful features designed for modern cloud storage needs
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <mat-card class="feature-card" *ngFor="let feature of features">
+          <div class="feature-icon">
+            <mat-icon>{{ feature.icon }}</mat-icon>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-subtitle">
+        Join thousands of users already using our platform
+      </p>
+      <button mat-raised-button color="accent" routerLink="/auth/register" class="cta-button-large">
+        Create Free Account
+      </button>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Have questions? We'd love to hear from you</p>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <mat-icon>email</mat-icon>
+          <div>
+            <h4>Email</h4>
+            <p>support@example.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <mat-icon>phone</mat-icon>
+          <div>
+            <h4>Phone</h4>
+            <p>+1 (234) 567-890</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <mat-icon>location_on</mat-icon>
+          <div>
+            <h4>Address</h4>
+            <p>123 Cloud Street, Tech City</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,143 @@
+<div class="about-page">
+  <!-- Hero Section -->
+  <section class="about-hero">
+    <div class="hero-container">
+      <h1 class="hero-title">About Us</h1>
+      <p class="hero-subtitle">
+        Building the future of distributed cloud storage
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section">
+    <div class="section-container">
+      <mat-card class="mission-card">
+        <div class="mission-icon">
+          <mat-icon>rocket_launch</mat-icon>
+        </div>
+        <h2 class="mission-title">Our Mission</h2>
+        <p class="mission-text">
+          We're on a mission to revolutionize cloud storage by providing a secure,
+          distributed, and highly available storage solution that puts users first.
+          Our platform leverages cutting-edge distributed systems technology to ensure
+          your data is always safe, accessible, and performant.
+        </p>
+      </mat-card>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story-section">
+    <div class="section-container">
+      <div class="story-content">
+        <div class="story-text">
+          <h2 class="section-title">Our Story</h2>
+          <p>
+            Founded with the vision of making cloud storage more reliable and secure,
+            our distributed storage system was built from the ground up to address
+            the challenges of modern data management.
+          </p>
+          <p>
+            We combine advanced distributed algorithms with user-friendly interfaces
+            to create a storage solution that works for everyone - from individual
+            users to large enterprises.
+          </p>
+          <p>
+            Today, we serve thousands of users worldwide, storing petabytes of data
+            across our distributed network with 99.9% uptime.
+          </p>
+        </div>
+        <div class="story-stats">
+          <div class="stat-box">
+            <mat-icon>cloud_done</mat-icon>
+            <h3>10TB+</h3>
+            <p>Data Stored</p>
+          </div>
+          <div class="stat-box">
+            <mat-icon>people</mat-icon>
+            <h3>1000+</h3>
+            <p>Active Users</p>
+          </div>
+          <div class="stat-box">
+            <mat-icon>storage</mat-icon>
+            <h3>50+</h3>
+            <p>Storage Nodes</p>
+          </div>
+          <div class="stat-box">
+            <mat-icon>trending_up</mat-icon>
+            <h3>99.9%</h3>
+            <p>Uptime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values-section">
+    <div class="section-container">
+      <h2 class="section-title">Our Values</h2>
+      <p class="section-subtitle">
+        The principles that guide everything we do
+      </p>
+
+      <div class="values-grid">
+        <mat-card class="value-card" *ngFor="let value of values">
+          <mat-icon class="value-icon">{{ value.icon }}</mat-icon>
+          <h3 class="value-title">{{ value.title }}</h3>
+          <p class="value-description">{{ value.description }}</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="section-container">
+      <h2 class="section-title">Our Focus Areas</h2>
+      <p class="section-subtitle">
+        What makes our system exceptional
+      </p>
+
+      <div class="team-grid">
+        <mat-card class="team-card" *ngFor="let member of teamMembers">
+          <div class="team-icon">
+            <mat-icon>{{ member.icon }}</mat-icon>
+          </div>
+          <h3 class="team-name">{{ member.name }}</h3>
+          <p class="team-role">{{ member.role }}</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Section -->
+  <section class="tech-section">
+    <div class="section-container">
+      <h2 class="section-title">Built with Modern Technology</h2>
+      <div class="tech-stack">
+        <div class="tech-item">
+          <mat-icon>code</mat-icon>
+          <h4>Spring Boot</h4>
+          <p>Robust backend framework</p>
+        </div>
+        <div class="tech-item">
+          <mat-icon>web</mat-icon>
+          <h4>Angular</h4>
+          <p>Modern frontend framework</p>
+        </div>
+        <div class="tech-item">
+          <mat-icon>storage</mat-icon>
+          <h4>PostgreSQL</h4>
+          <p>Reliable database</p>
+        </div>
+        <div class="tech-item">
+          <mat-icon>cloud</mat-icon>
+          <h4>Distributed System</h4>
+          <p>High availability architecture</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

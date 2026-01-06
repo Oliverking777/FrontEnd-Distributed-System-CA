@@ -21,7 +21,7 @@ import { SharedModule } from '../../shared/shared.module';
     SharedModule
   ],
   templateUrl: './user-layout.component.html',
-  styleUrls: ['./user-layout.component.scss']
+  styleUrls: ['./user-layout.component.css']
 })
 export class UserLayoutComponent {
   sidenavOpened = true;

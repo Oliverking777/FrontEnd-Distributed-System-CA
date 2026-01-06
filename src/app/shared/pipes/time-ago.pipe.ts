@@ -11,7 +11,7 @@ import { Pipe, PipeTransform } from '@angular/core';
  */
 @Pipe({
   name: 'timeAgo',
-  standalone: false
+  standalone: true
 })
 export class TimeAgoPipe implements PipeTransform {
 

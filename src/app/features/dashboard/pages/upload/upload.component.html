@@ -1,0 +1,115 @@
+<div class="upload-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Upload Files</h1>
+    <p>Upload your files securely to the cloud</p>
+  </div>
+
+  <!-- Upload Zone -->
+  <mat-card class="upload-zone" appDragDrop (filesDropped)="onFilesDropped($event)">
+    <div class="upload-zone-content">
+      <mat-icon class="upload-icon">cloud_upload</mat-icon>
+      <h2>Drag and drop files here</h2>
+      <p>or</p>
+      <input
+        type="file"
+        #fileInput
+        multiple
+        (change)="onFileSelected($event)"
+        style="display: none"
+      />
+      <button mat-raised-button color="primary" (click)="fileInput.click()">
+        <mat-icon>folder_open</mat-icon>
+        Browse Files
+      </button>
+      <p class="upload-hint">Maximum file size: 100MB</p>
+    </div>
+  </mat-card>
+
+  <!-- Uploading Files List -->
+  <div class="uploading-files" *ngIf="uploadingFiles.length > 0">
+    <div class="list-header">
+      <h3>Uploading Files ({{ uploadingFiles.length }})</h3>
+      <button mat-button (click)="clearCompleted()" *ngIf="hasCompletedFiles()">
+        Clear Completed
+      </button>
+
+      <!-- And later in the template -->
+      <div class="view-files-action" *ngIf="hasCompletedFiles()">
+        <button mat-raised-button color="primary" (click)="viewMyFiles()">
+          <mat-icon>folder</mat-icon>
+          View My Files
+        </button>
+      </div>
+    </div>
+
+    <mat-card class="file-item" *ngFor="let uploadingFile of uploadingFiles">
+      <div class="file-info">
+        <div class="file-icon" [style.background-color]="getFileColor(uploadingFile.file)">
+          <mat-icon>{{ getFileIcon(uploadingFile.file) }}</mat-icon>
+        </div>
+        <div class="file-details">
+          <h4 class="file-name">{{ uploadingFile.file.name }}</h4>
+          <p class="file-size">{{ formatBytes(uploadingFile.file.size) }}</p>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="file-progress" *ngIf="uploadingFile.status === 'uploading'">
+        <mat-progress-bar mode="determinate" [value]="uploadingFile.progress" color="primary">
+        </mat-progress-bar>
+        <span class="progress-text">{{ uploadingFile.progress }}%</span>
+      </div>
+
+      <!-- Status -->
+      <div class="file-status">
+        <!-- Uploading -->
+        <mat-chip *ngIf="uploadingFile.status === 'uploading'" class="status-uploading">
+          <mat-icon>cloud_upload</mat-icon>
+          Uploading
+        </mat-chip>
+
+        <!-- Completed -->
+        <mat-chip *ngIf="uploadingFile.status === 'completed'" class="status-completed">
+          <mat-icon>check_circle</mat-icon>
+          Completed
+        </mat-chip>
+
+        <!-- Failed -->
+        <mat-chip *ngIf="uploadingFile.status === 'failed'" class="status-failed">
+          <mat-icon>error</mat-icon>
+          Failed
+        </mat-chip>
+      </div>
+
+      <!-- Actions -->
+      <div class="file-actions">
+        <button
+          mat-icon-button
+          *ngIf="uploadingFile.status === 'failed'"
+          (click)="retryUpload(uploadingFile)"
+          matTooltip="Retry"
+        >
+          <mat-icon>refresh</mat-icon>
+        </button>
+        <button mat-icon-button (click)="removeFile(uploadingFile)" matTooltip="Remove">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="uploadingFile.error">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ uploadingFile.error }}</span>
+      </div>
+    </mat-card>
+
+    <!-- View Files Button -->
+    <div class="view-files-action" *ngIf="hasCompletedFiles()">
+      <button mat-raised-button color="primary" (click)="viewMyFiles()">
+        <mat-icon>folder</mat-icon>
+        View My Files
+      </button>
+    </div>
+  </div>
+</div>

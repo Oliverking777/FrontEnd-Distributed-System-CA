@@ -116,7 +116,7 @@ export class FileService {
    * Get file download URL
    */
   getDownloadUrl(fileId: string): string {
-    return `${API_CONFIG.BASE_URL}${API_CONFIG.API_VERSION}${FILE_ENDPOINTS.DOWNLOAD(fileId)}`;
+    return `${API_CONFIG.BASE_URL}${FILE_ENDPOINTS.DOWNLOAD(fileId)}`;
   }
 
   /**
@@ -142,10 +142,11 @@ export class FileService {
    * Delete file
    */
   deleteFile(fileId: string): Observable<string> {
-    return this.http.delete<string>(
-      getApiUrl(FILE_ENDPOINTS.DELETE(fileId))
-    );
-  }
+  return this.http.delete(
+    getApiUrl(FILE_ENDPOINTS.DELETE(fileId)),
+    { responseType: 'text' }  // Add this to handle plain text response
+  );
+}
 
   /**
    * Get file icon based on content type

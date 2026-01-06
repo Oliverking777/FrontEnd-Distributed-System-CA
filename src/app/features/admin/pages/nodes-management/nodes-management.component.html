@@ -1,0 +1,162 @@
+<div class="nodes-management-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Storage Nodes Management</h1>
+      <p>Monitor and manage all storage nodes</p>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <mat-card class="filters-card">
+    <div class="filters-container">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search nodes</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="Search by node name or ID...">
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select [(value)]="selectedStatus" (selectionChange)="onStatusFilterChange()">
+          <mat-option *ngFor="let status of statusOptions" [value]="status">
+            {{ status }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-card>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading storage nodes...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredNodes.length === 0" class="empty-state">
+    <mat-icon>dns</mat-icon>
+    <h2>No Nodes Found</h2>
+    <p *ngIf="searchControl.value || selectedStatus !== 'ALL'">Try adjusting your filters</p>
+    <p *ngIf="!searchControl.value && selectedStatus === 'ALL'">No storage nodes registered</p>
+  </div>
+
+  <!-- Nodes Grid -->
+  <div *ngIf="!isLoading && filteredNodes.length > 0" class="nodes-grid">
+    <mat-card class="node-card" *ngFor="let node of filteredNodes">
+      <!-- Node Header -->
+      <div class="node-header">
+        <div class="node-title">
+          <mat-icon class="node-icon">dns</mat-icon>
+          <div>
+            <h3>{{ node.nodeName }}</h3>
+            <p class="node-id">{{ node.nodeId }}</p>
+          </div>
+        </div>
+        <mat-chip [style.background-color]="getNodeStatusColor(node.status)" class="status-chip">
+          {{ node.status }}
+        </mat-chip>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- Node Stats -->
+      <div class="node-stats">
+        <!-- Storage -->
+        <div class="stat-item">
+          <div class="stat-label">
+            <mat-icon>storage</mat-icon>
+            <span>Storage</span>
+          </div>
+          <div class="stat-value">
+            <span>{{ node.usedStorage | fileSize }} / {{ node.storageCapacity | fileSize }}</span>
+            <mat-progress-bar
+              mode="determinate"
+              [value]="node.storageUtilization"
+              [color]="node.storageUtilization > 90 ? 'warn' : 'primary'">
+            </mat-progress-bar>
+            <span class="utilization-text"
+                  [style.color]="getUtilizationColor(node.storageUtilization)">
+              {{ node.storageUtilization | number:'1.1-1' }}% used
+            </span>
+          </div>
+        </div>
+
+        <!-- Files & Chunks -->
+        <div class="stat-row">
+          <div class="stat-box">
+            <mat-icon>insert_drive_file</mat-icon>
+            <div>
+              <h4>{{ node.totalFiles }}</h4>
+              <p>Total Files</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon>view_module</mat-icon>
+            <div>
+              <h4>{{ node.totalChunks }}</h4>
+              <p>Total Chunks</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health Status -->
+        <div class="health-status">
+          <mat-icon [style.color]="getHealthColor(node.isHealthy)">
+            {{ getHealthIcon(node.isHealthy) }}
+          </mat-icon>
+          <div class="health-info">
+            <span class="health-label">Health Status:</span>
+            <span class="health-value" [style.color]="getHealthColor(node.isHealthy)">
+              {{ node.isHealthy ? 'Healthy' : 'Unhealthy' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Last Heartbeat -->
+        <div class="heartbeat-info">
+          <mat-icon>favorite</mat-icon>
+          <span>Last heartbeat: {{ node.lastHeartbeat | timeAgo }}</span>
+        </div>
+      </div>
+
+      <!-- Node Actions -->
+      <mat-card-actions class="node-actions">
+        <button mat-button color="primary">
+          <mat-icon>visibility</mat-icon>
+          View Details
+        </button>
+        <button mat-button color="warn" (click)="onDeleteNode(node)">
+          <mat-icon>delete</mat-icon>
+          Delete
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Summary Stats -->
+<mat-card class="summary-card" *ngIf="!isLoading && nodes.length > 0">
+  <h3>
+    <mat-icon>analytics</mat-icon>
+    Network Summary
+  </h3>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <h4>{{ nodes.length }}</h4>
+      <p>Total Nodes</p>
+    </div>
+    <div class="summary-item">
+      <h4>{{ onlineNodesCount }}</h4>
+      <p>Online Nodes</p>
+    </div>
+    <div class="summary-item">
+      <h4>{{ totalFilesCount }}</h4>
+      <p>Total Files</p>
+    </div>
+    <div class="summary-item">
+      <h4>{{ totalChunksCount }}</h4>
+      <p>Total Chunks</p>
+    </div>
+  </div>
+</mat-card>
+</div>

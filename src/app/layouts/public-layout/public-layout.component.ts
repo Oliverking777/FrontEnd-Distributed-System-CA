@@ -21,7 +21,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatIconModule
   ],
   templateUrl: './public-layout.component.html',
-  styleUrls: ['./public-layout.component.scss']
+  styleUrls: ['./public-layout.component.css']
 })
 export class PublicLayoutComponent {
   appName = 'Distributed Cloud Storage';

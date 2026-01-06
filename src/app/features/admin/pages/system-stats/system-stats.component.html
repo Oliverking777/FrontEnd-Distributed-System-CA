@@ -1,0 +1,310 @@
+<div class="system-stats-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>System Statistics</h1>
+      <p>Comprehensive system metrics and analytics</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="refreshStats()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading statistics...</p>
+  </div>
+
+  <!-- Statistics Content -->
+  <div *ngIf="!isLoading && statistics" class="stats-content">
+    <!-- System Health -->
+    <mat-card class="health-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>monitor_heart</mat-icon>
+          System Health
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="health-overview">
+          <div class="health-status-badge"
+               [style.background-color]="getHealthStatusColor(statistics.systemHealth.overallStatus)">
+            <mat-icon>{{ statistics.systemHealth.overallStatus === 'HEALTHY' ? 'check_circle' : 'warning' }}</mat-icon>
+            <h3>{{ statistics.systemHealth.overallStatus }}</h3>
+          </div>
+
+          <div class="health-metrics">
+            <div class="metric-item">
+              <mat-icon>memory</mat-icon>
+              <div>
+                <p>CPU Usage</p>
+                <h4>{{ statistics.systemHealth.metrics.cpuUsage | number:'1.1-1' }}%</h4>
+              </div>
+            </div>
+            <div class="metric-item">
+              <mat-icon>storage</mat-icon>
+              <div>
+                <p>Memory Usage</p>
+                <h4>{{ statistics.systemHealth.metrics.memoryUsage | number:'1.1-1' }}%</h4>
+              </div>
+            </div>
+            <div class="metric-item">
+              <mat-icon>lan</mat-icon>
+              <div>
+                <p>Active Connections</p>
+                <h4>{{ statistics.systemHealth.metrics.activeConnections }}</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="health-issues" *ngIf="statistics.systemHealth.issues.length > 0">
+          <h4>Active Issues ({{ statistics.systemHealth.issues.length }})</h4>
+          <div class="issue-item" *ngFor="let issue of statistics.systemHealth.issues">
+            <mat-icon [style.color]="issue.severity === 'CRITICAL' ? '#f44336' : '#ff9800'">warning</mat-icon>
+            <div>
+              <strong>{{ issue.component }}</strong>
+              <p>{{ issue.message }}</p>
+              <span>{{ issue.detectedAt | timeAgo }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- User Statistics -->
+    <mat-card class="stats-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>people</mat-icon>
+          User Statistics
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <mat-icon style="color: #2196f3;">groups</mat-icon>
+            <div>
+              <h3>{{ statistics.users.totalUsers }}</h3>
+              <p>Total Users</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #4caf50;">person</mat-icon>
+            <div>
+              <h3>{{ statistics.users.activeUsers }}</h3>
+              <p>Active Users</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #ff9800;">admin_panel_settings</mat-icon>
+            <div>
+              <h3>{{ statistics.users.adminUsers }}</h3>
+              <p>Admin Users</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #9c27b0;">trending_up</mat-icon>
+            <div>
+              <h3>{{ statistics.users.newUsersThisMonth }}</h3>
+              <p>New This Month</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- File Statistics -->
+    <mat-card class="stats-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>insert_drive_file</mat-icon>
+          File Statistics
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <mat-icon style="color: #2196f3;">folder</mat-icon>
+            <div>
+              <h3>{{ statistics.files.totalFiles }}</h3>
+              <p>Total Files</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #4caf50;">check_circle</mat-icon>
+            <div>
+              <h3>{{ statistics.files.activeFiles }}</h3>
+              <p>Active Files</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #ff9800;">view_module</mat-icon>
+            <div>
+              <h3>{{ statistics.files.totalChunks }}</h3>
+              <p>Total Chunks</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #9c27b0;">upload</mat-icon>
+            <div>
+              <h3>{{ statistics.files.filesUploadedThisMonth }}</h3>
+              <p>Uploaded This Month</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Files by Content Type -->
+        <div class="content-types" *ngIf="getContentTypeEntries().length > 0">
+          <h4>Top Content Types</h4>
+          <div class="type-list">
+            <div class="type-item" *ngFor="let item of getContentTypeEntries()">
+              <span class="type-name">{{ item.type }}</span>
+              <span class="type-count">{{ item.count }} files</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Storage Statistics -->
+    <mat-card class="storage-stats-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>storage</mat-icon>
+          Storage Statistics
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="storage-overview">
+          <div class="storage-chart">
+            <div class="chart-circle">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#e0e0e0" stroke-width="10" />
+                <circle cx="50" cy="50" r="45" fill="none"
+                        [attr.stroke]="getHealthStatusColor(statistics.systemHealth.overallStatus)"
+                        stroke-width="10"
+                        [attr.stroke-dasharray]="getStoragePercentage() * 2.827 + ' 282.7'"
+                        transform="rotate(-90 50 50)" />
+              </svg>
+              <div class="chart-label">
+                <h2>{{ statistics.storage.utilizationPercent | number:'1.0-0' }}%</h2>
+                <p>Used</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="storage-details">
+            <div class="detail-item">
+              <span class="label">Total Capacity:</span>
+              <span class="value">{{ statistics.storage.totalCapacityFormatted }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Used Storage:</span>
+              <span class="value">{{ statistics.storage.usedStorageFormatted }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Available Storage:</span>
+              <span class="value">{{ statistics.storage.availableStorageFormatted }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Quota Utilization:</span>
+              <span class="value">{{ statistics.storage.quotaUtilizationPercent | number:'1.1-1' }}%</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Node Statistics -->
+    <mat-card class="stats-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>dns</mat-icon>
+          Node Statistics
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <mat-icon style="color: #2196f3;">dns</mat-icon>
+            <div>
+              <h3>{{ statistics.nodes.totalNodes }}</h3>
+              <p>Total Nodes</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #4caf50;">check_circle</mat-icon>
+            <div>
+              <h3>{{ statistics.nodes.onlineNodes }}</h3>
+              <p>Online Nodes</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #f44336;">cancel</mat-icon>
+            <div>
+              <h3>{{ statistics.nodes.offlineNodes }}</h3>
+              <p>Offline Nodes</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #ff9800;">speed</mat-icon>
+            <div>
+              <h3>{{ statistics.nodes.averageNodeUtilization | number:'1.0-0' }}%</h3>
+              <p>Avg Utilization</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Transfer Statistics -->
+    <mat-card class="stats-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>swap_horiz</mat-icon>
+          Transfer Statistics
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <mat-icon style="color: #2196f3;">sync_alt</mat-icon>
+            <div>
+              <h3>{{ statistics.transfers.totalTransfers }}</h3>
+              <p>Total Transfers</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #4caf50;">check_circle</mat-icon>
+            <div>
+              <h3>{{ statistics.transfers.completedTransfers }}</h3>
+              <p>Completed</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #ff9800;">hourglass_empty</mat-icon>
+            <div>
+              <h3>{{ statistics.transfers.activeTransfers }}</h3>
+              <p>Active</p>
+            </div>
+          </div>
+          <div class="stat-box">
+            <mat-icon style="color: #9c27b0;">cloud</mat-icon>
+            <div>
+              <h3>{{ statistics.transfers.totalBytesTransferredFormatted }}</h3>
+              <p>Total Transferred</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Generated At -->
+    <p class="generated-at">
+      Statistics generated at: {{ statistics.generatedAt | date:'medium' }}
+    </p>
+  </div>
+</div>
