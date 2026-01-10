@@ -17,7 +17,9 @@
     <div class="stats-grid">
       <mat-card class="stat-card">
         <div class="stat-icon" style="background: #e3f2fd;">
-          <mat-icon style="color: #2196f3;">people</mat-icon>
+          <svg class="stat-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('people')" />
+          </svg>
         </div>
         <div class="stat-content">
           <h3>{{ dashboardData.quickStats.totalUsers }}</h3>
@@ -27,7 +29,9 @@
 
       <mat-card class="stat-card">
         <div class="stat-icon" style="background: #e8f5e9;">
-          <mat-icon style="color: #4caf50;">insert_drive_file</mat-icon>
+          <svg class="stat-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('file')" />
+          </svg>
         </div>
         <div class="stat-content">
           <h3>{{ dashboardData.quickStats.totalFiles }}</h3>
@@ -37,7 +41,9 @@
 
       <mat-card class="stat-card">
         <div class="stat-icon" style="background: #fff3e0;">
-          <mat-icon style="color: #ff9800;">storage</mat-icon>
+          <svg class="stat-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('storage')" />
+          </svg>
         </div>
         <div class="stat-content">
           <h3>{{ dashboardData.quickStats.totalStorage | fileSize }}</h3>
@@ -47,7 +53,9 @@
 
       <mat-card class="stat-card">
         <div class="stat-icon" style="background: #f3e5f5;">
-          <mat-icon style="color: #9c27b0;">dns</mat-icon>
+          <svg class="stat-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('dns')" />
+          </svg>
         </div>
         <div class="stat-content">
           <h3>{{ dashboardData.quickStats.onlineNodes }}</h3>
@@ -57,7 +65,9 @@
 
       <mat-card class="stat-card">
         <div class="stat-icon" style="background: #e1f5fe;">
-          <mat-icon style="color: #00bcd4;">swap_horiz</mat-icon>
+          <svg class="stat-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('swapHoriz')" />
+          </svg>
         </div>
         <div class="stat-content">
           <h3>{{ dashboardData.quickStats.activeTransfers }}</h3>
@@ -72,20 +82,24 @@
       <mat-card class="alerts-card">
         <mat-card-header>
           <mat-card-title>
-            <mat-icon>notifications_active</mat-icon>
+            <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('notificationsActive')" />
+            </svg>
             System Alerts
           </mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <div *ngIf="dashboardData.alerts.length === 0" class="empty-state">
-            <mat-icon>check_circle</mat-icon>
+            <svg class="empty-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('checkCircle')" />
+            </svg>
             <p>No active alerts</p>
           </div>
           <div *ngIf="dashboardData.alerts.length > 0" class="alerts-list">
             <div class="alert-item" *ngFor="let alert of dashboardData.alerts">
-              <mat-icon [style.color]="getAlertColor(alert.severity)">
-                {{ getAlertIcon(alert.severity) }}
-              </mat-icon>
+              <svg class="alert-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" [style.fill]="getAlertColor(alert.severity)">
+                <path [attr.d]="getIconPath(getAlertIcon(alert.severity))" />
+              </svg>
               <div class="alert-content">
                 <h4>{{ alert.title }}</h4>
                 <p>{{ alert.message }}</p>
@@ -100,15 +114,19 @@
       <mat-card class="activity-card">
         <mat-card-header>
           <mat-card-title>
-            <mat-icon>history</mat-icon>
+            <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('history')" />
+            </svg>
             Recent Activity
           </mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <div class="activity-list">
             <div class="activity-item" *ngFor="let activity of dashboardData.recentActivity.activities">
-              <div class="activity-icon">
-                <mat-icon>{{ activity.type === 'upload' ? 'upload' : 'person' }}</mat-icon>
+              <div class="activity-icon-wrapper">
+                <svg class="activity-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path [attr.d]="getIconPath(activity.type === 'upload' ? 'upload' : 'person')" />
+                </svg>
               </div>
               <div class="activity-details">
                 <p class="activity-desc">{{ activity.description }}</p>
@@ -126,7 +144,9 @@
       <mat-card class="top-users-card">
         <mat-card-header>
           <mat-card-title>
-            <mat-icon>leaderboard</mat-icon>
+            <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('leaderboard')" />
+            </svg>
             Top Users by Storage
           </mat-card-title>
         </mat-card-header>
@@ -151,14 +171,18 @@
       <mat-card class="top-files-card">
         <mat-card-header>
           <mat-card-title>
-            <mat-icon>file_present</mat-icon>
+            <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('filePresent')" />
+            </svg>
             Largest Files
           </mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <div class="top-list">
             <div class="top-item" *ngFor="let file of dashboardData.topFiles">
-              <mat-icon class="file-icon">insert_drive_file</mat-icon>
+              <svg class="file-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path [attr.d]="getIconPath('file')" />
+              </svg>
               <div class="item-info">
                 <h4>{{ file.fileName | truncate:30 }}</h4>
                 <p>{{ file.username }} · {{ file.fileSizeFormatted }}</p>
@@ -173,30 +197,42 @@
     <mat-card class="quick-actions-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>tune</mat-icon>
+          <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('tune')" />
+          </svg>
           Quick Actions
         </mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <div class="actions-grid">
-          <button mat-raised-button routerLink="/admin/users">
-            <mat-icon>people</mat-icon>
+          <button mat-raised-button routerLink="/admin/users" aria-label="Manage users">
+            <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('people')" />
+            </svg>
             Manage Users
           </button>
-          <button mat-raised-button routerLink="/admin/files">
-            <mat-icon>folder</mat-icon>
+          <button mat-raised-button routerLink="/admin/files" aria-label="Manage files">
+            <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('folder')" />
+            </svg>
             Manage Files
           </button>
-          <button mat-raised-button routerLink="/admin/nodes">
-            <mat-icon>dns</mat-icon>
+          <button mat-raised-button routerLink="/admin/nodes" aria-label="Manage nodes">
+            <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('dns')" />
+            </svg>
             Manage Nodes
           </button>
-          <button mat-raised-button routerLink="/admin/stats">
-            <mat-icon>analytics</mat-icon>
+          <button mat-raised-button routerLink="/admin/stats" aria-label="View statistics">
+            <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('analytics')" />
+            </svg>
             View Statistics
           </button>
-          <button mat-raised-button routerLink="/admin/reports">
-            <mat-icon>assessment</mat-icon>
+          <button mat-raised-button routerLink="/admin/reports" aria-label="Generate reports">
+            <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('assessment')" />
+            </svg>
             Generate Reports
           </button>
         </div>

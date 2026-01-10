@@ -122,7 +122,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/admin/pages/nodes-management/nodes-management.component').then(m => m.NodesManagementComponent)
       },
-      {
+      /**{
         path: 'stats',
         loadComponent: () =>
           import('./features/admin/pages/system-stats/system-stats.component').then(m => m.SystemStatsComponent)
@@ -131,7 +131,7 @@ export const routes: Routes = [
         path: 'reports',
         loadComponent: () =>
           import('./features/admin/pages/reports/reports.component').then(m => m.ReportsComponent)
-      }
+      }**/
     ]
   },
 

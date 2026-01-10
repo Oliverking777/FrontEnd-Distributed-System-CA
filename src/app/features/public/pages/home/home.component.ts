@@ -65,7 +65,6 @@ export class HomeComponent {
   stats = [
     { value: '99.9%', label: 'Uptime' },
     { value: '10TB+', label: 'Storage' },
-    { value: '1000+', label: 'Users' },
     { value: '24/7', label: 'Support' }
   ];
 }

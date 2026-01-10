@@ -1,5 +1,3 @@
-<!-- src/app/features/dashboard/pages/overview/overview.component.html -->
-
 <div class="overview-page">
   <!-- Welcome Header -->
   <div class="welcome-header">
@@ -13,7 +11,9 @@
   <div class="stats-grid">
     <mat-card class="stat-card">
       <div class="stat-icon" style="background: #e3f2fd;">
-        <mat-icon style="color: #2196f3;">folder</mat-icon>
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="#2196f3">
+          <path [attr.d]="getIconPath('folder')"/>
+        </svg>
       </div>
       <div class="stat-content">
         <h3 class="stat-value">{{ userProfile?.statistics?.totalFiles || 0 }}</h3>
@@ -23,7 +23,9 @@
 
     <mat-card class="stat-card">
       <div class="stat-icon" style="background: #e8f5e9;">
-        <mat-icon style="color: #4caf50;">cloud_upload</mat-icon>
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="#4caf50">
+          <path [attr.d]="getIconPath('cloudUpload')"/>
+        </svg>
       </div>
       <div class="stat-content">
         <h3 class="stat-value">{{ userProfile?.statistics?.totalUploads || 0 }}</h3>
@@ -31,19 +33,12 @@
       </div>
     </mat-card>
 
-    <mat-card class="stat-card">
-      <div class="stat-icon" style="background: #fff3e0;">
-        <mat-icon style="color: #ff9800;">cloud_download</mat-icon>
-      </div>
-      <div class="stat-content">
-        <h3 class="stat-value">{{ userProfile?.statistics?.totalDownloads || 0 }}</h3>
-        <p class="stat-label">Total Downloads</p>
-      </div>
-    </mat-card>
-
+    
     <mat-card class="stat-card">
       <div class="stat-icon" style="background: #f3e5f5;">
-        <mat-icon style="color: #9c27b0;">check_circle</mat-icon>
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="#9c27b0">
+          <path [attr.d]="getIconPath('checkCircle')"/>
+        </svg>
       </div>
       <div class="stat-content">
         <h3 class="stat-value">{{ userProfile?.statistics?.activeFiles || 0 }}</h3>
@@ -58,7 +53,9 @@
     <mat-card class="storage-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>pie_chart</mat-icon>
+          <svg class="svg-icon-small" viewBox="0 0 24 24" fill="#2196f3">
+            <path [attr.d]="getIconPath('pieChart')"/>
+          </svg>
           Storage Usage
         </mat-card-title>
       </mat-card-header>
@@ -74,7 +71,9 @@
     <mat-card class="quick-actions-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>bolt</mat-icon>
+          <svg class="svg-icon-small" viewBox="0 0 24 24" fill="#2196f3">
+            <path [attr.d]="getIconPath('bolt')"/>
+          </svg>
           Quick Actions
         </mat-card-title>
       </mat-card-header>
@@ -86,7 +85,9 @@
             [routerLink]="action.route"
             class="quick-action-button"
             [style.background-color]="action.color">
-            <mat-icon>{{ action.icon }}</mat-icon>
+            <svg class="svg-icon-action" viewBox="0 0 24 24" fill="white">
+              <path [attr.d]="getIconPath(action.icon)"/>
+            </svg>
             <span>{{ action.label }}</span>
           </button>
         </div>
@@ -98,12 +99,16 @@
   <mat-card class="recent-files-card">
     <mat-card-header>
       <mat-card-title>
-        <mat-icon>history</mat-icon>
+        <svg class="svg-icon-small" viewBox="0 0 24 24" fill="#2196f3">
+          <path [attr.d]="getIconPath('history')"/>
+        </svg>
         Recent Files
       </mat-card-title>
       <button mat-button routerLink="/dashboard/files" class="view-all-button">
         View All
-        <mat-icon>arrow_forward</mat-icon>
+        <svg class="svg-icon-arrow" viewBox="0 0 24 24" fill="#2196f3">
+          <path [attr.d]="getIconPath('arrowForward')"/>
+        </svg>
       </button>
     </mat-card-header>
     <mat-card-content>
@@ -113,7 +118,9 @@
       </div>
 
       <div *ngIf="!isLoading && recentFiles.length === 0" class="empty-state">
-        <mat-icon>cloud_off</mat-icon>
+        <svg class="svg-icon-large" viewBox="0 0 24 24" fill="#9e9e9e">
+          <path [attr.d]="getIconPath('cloudOff')"/>
+        </svg>
         <h3>No Files Yet</h3>
         <p>Upload your first file to get started</p>
         <button mat-raised-button color="primary" routerLink="/dashboard/upload">

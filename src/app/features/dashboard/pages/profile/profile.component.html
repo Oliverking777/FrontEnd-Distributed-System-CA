@@ -12,18 +12,31 @@
       <div class="profile-header">
         <div class="avatar-section">
           <div class="avatar">
-            <mat-icon>account_circle</mat-icon>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
           </div>
           <div class="user-info">
             <h1 class="username">{{ userProfile.username }}</h1>
             <p class="email">{{ userProfile.email }}</p>
             <div class="badges">
               <mat-chip [color]="getRoleBadgeColor()">
-                <mat-icon>{{ userProfile.role === 'ADMIN' ? 'admin_panel_settings' : 'person' }}</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" *ngIf="userProfile.role === 'ADMIN'">
+                  <path d="M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6z"/>
+                  <path d="M17 13c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 1.38c.62 0 1.12.51 1.12 1.12s-.51 1.12-1.12 1.12-1.12-.51-1.12-1.12.5-1.12 1.12-1.12zm0 5.37c-.93 0-1.74-.46-2.24-1.17.05-.72 1.51-1.08 2.24-1.08s2.19.36 2.24 1.08c-.5.71-1.31 1.17-2.24 1.17z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" *ngIf="userProfile.role !== 'ADMIN'">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
                 {{ userProfile.role }}
               </mat-chip>
               <mat-chip [style.background-color]="getAccountStatusColor()" class="status-chip">
-                <mat-icon>{{ userProfile.isActive ? 'check_circle' : 'cancel' }}</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" *ngIf="userProfile.isActive">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" *ngIf="!userProfile.isActive">
+                  <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+                </svg>
                 {{ getAccountStatusText() }}
               </mat-chip>
             </div>
@@ -31,7 +44,9 @@
         </div>
         <div class="actions">
           <button mat-raised-button color="primary" routerLink="/dashboard/settings">
-            <mat-icon>edit</mat-icon>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+            </svg>
             Edit Profile
           </button>
         </div>
@@ -44,7 +59,9 @@
       <mat-card class="info-card">
         <mat-card-header>
           <mat-card-title>
-            <mat-icon>info</mat-icon>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
             Account Information
           </mat-card-title>
         </mat-card-header>
@@ -52,35 +69,48 @@
           <div class="info-list">
             <div class="info-item">
               <span class="info-label">
-                <mat-icon>badge</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M20 7h-5V4c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM9 4h6v3H9V4zm11 16H4V9h16v11z"/>
+                  <circle cx="9" cy="13.5" r="1.5"/>
+                  <circle cx="15" cy="13.5" r="1.5"/>
+                  <path d="M11 11h2v3h-2z"/>
+                </svg>
                 Username
               </span>
               <span class="info-value">{{ userProfile.username }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">
-                <mat-icon>email</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
                 Email
               </span>
               <span class="info-value">{{ userProfile.email }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">
-                <mat-icon>shield</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
                 Role
               </span>
               <span class="info-value">{{ userProfile.role }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">
-                <mat-icon>calendar_today</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                </svg>
                 Member Since
               </span>
               <span class="info-value">{{ userProfile.createdAt | date:'mediumDate' }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">
-                <mat-icon>update</mat-icon>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                </svg>
                 Last Updated
               </span>
               <span class="info-value">{{ userProfile.updatedAt | date:'medium' }}</span>
@@ -93,7 +123,9 @@
       <mat-card class="storage-card">
         <mat-card-header>
           <mat-card-title>
-            <mat-icon>pie_chart</mat-icon>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10zm2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99zm0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99h-8.97z"/>
+            </svg>
             Storage Quota
           </mat-card-title>
         </mat-card-header>
@@ -110,7 +142,9 @@
     <mat-card class="statistics-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>bar_chart</mat-icon>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/>
+          </svg>
           Activity Statistics
         </mat-card-title>
       </mat-card-header>
@@ -118,7 +152,7 @@
         <div class="stats-grid">
           <div class="stat-box" *ngFor="let stat of activityData">
             <div class="stat-icon">
-              <mat-icon>{{ stat.icon }}</mat-icon>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" [innerHTML]="getStatIconSvg(stat.icon)"></svg>
             </div>
             <div class="stat-info">
               <h3>{{ stat.value }}</h3>
@@ -133,7 +167,9 @@
     <mat-card class="activity-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>history</mat-icon>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
           Recent Activity
         </mat-card-title>
       </mat-card-header>
@@ -141,7 +177,9 @@
         <div class="activity-list">
           <div class="activity-item">
             <div class="activity-icon upload">
-              <mat-icon>upload_file</mat-icon>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15.01l1.41 1.41L11 14.84V19h2v-4.16l1.59 1.59L16 15.01 12.01 11z"/>
+              </svg>
             </div>
             <div class="activity-details">
               <p class="activity-title">Last Upload</p>
@@ -151,7 +189,9 @@
 
           <div class="activity-item">
             <div class="activity-icon login">
-              <mat-icon>login</mat-icon>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/>
+              </svg>
             </div>
             <div class="activity-details">
               <p class="activity-title">Last Login</p>
@@ -161,7 +201,9 @@
 
           <div class="activity-item">
             <div class="activity-icon files">
-              <mat-icon>folder</mat-icon>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+              </svg>
             </div>
             <div class="activity-details">
               <p class="activity-title">Total Files</p>

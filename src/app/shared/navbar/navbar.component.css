@@ -1,8 +1,10 @@
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1001;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: 56px;
+  height: auto;
 }
 
 .navbar-container {
@@ -12,16 +14,18 @@
   width: 100%;
   max-width: 100%;
   padding: 0 8px;
+  gap: 8px;
 }
 
 .navbar-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
-  margin-right: 8px;
+  flex-shrink: 0;
 }
 
 .logo-link {
@@ -29,76 +33,152 @@
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: white;
+  color: black;
   font-weight: 600;
-  font-size: 20px;
+  font-size: 18px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: rgba(19, 18, 18, 0.1);
+  }
 }
 
 .logo-icon {
-  font-size: 28px;
   width: 28px;
   height: 28px;
+  fill: white;
+  flex-shrink: 0;
 }
 
 .logo-text {
   display: none;
-}
-
-@media (min-width: 768px) {
-  .logo-text {
-    display: inline;
-  }
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .navbar-center {
   flex: 1;
   display: flex;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 8px;
+  min-width: 0;
 }
 
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
+/* Icon styles */
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex-shrink: 0;
+  transition: fill 0.2s ease;
+}
+
+.icon-small {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+/* Notification badge */
+.notification-button {
+  position: relative;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper[data-badge]::after {
+  content: attr(data-badge);
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #f44336;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* User button */
 .user-button {
   display: flex;
   align-items: center;
   gap: 4px;
   color: white;
+  padding: 4px 8px;
+  max-width: 100%;
+
+  .icon {
+    fill: white;
+  }
+
+  .icon-small {
+    fill: white;
+  }
 }
 
 .username {
   display: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
 }
 
-@media (min-width: 768px) {
-  .username {
-    display: inline;
-  }
-}
-
+/* Menu styles */
 .user-menu-header {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 16px;
   background: #f5f5f5;
+  min-width: 280px;
 }
 
 .user-avatar {
-  font-size: 48px;
   width: 48px;
   height: 48px;
-  color: #666;
+  fill: #666;
+  flex-shrink: 0;
 }
 
 .user-info {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+  flex: 1;
 }
 
 .user-name {
@@ -106,12 +186,18 @@
   font-weight: 600;
   font-size: 16px;
   color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .user-email {
   margin: 0;
   font-size: 12px;
   color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .user-role {
@@ -132,10 +218,15 @@
 
 .logout-button {
   color: #f44336;
+
+  .menu-icon {
+    fill: #f44336;
+  }
 }
 
 .menu-header {
   padding: 16px;
+  min-width: 280px;
 }
 
 .menu-header h3 {
@@ -147,4 +238,252 @@
 .notification-list {
   max-height: 300px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive Design */
+
+/* Small phones (320px - 375px) */
+@media (max-width: 375px) {
+  .navbar {
+    min-height: 56px;
+  }
+
+  .navbar-container {
+    padding: 0 4px;
+    gap: 4px;
+  }
+
+  .navbar-left {
+    gap: 2px;
+  }
+
+  .logo-link {
+    gap: 4px;
+    font-size: 16px;
+    padding: 4px;
+  }
+
+  .logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .navbar-right {
+    gap: 2px;
+  }
+
+  .icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .user-menu-header {
+    min-width: 240px;
+    padding: 12px;
+  }
+
+  .user-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-header {
+    min-width: 240px;
+    padding: 12px;
+  }
+}
+
+/* Medium phones (376px - 480px) */
+@media (min-width: 376px) and (max-width: 480px) {
+  .navbar {
+    min-height: 56px;
+  }
+
+  .navbar-container {
+    padding: 0 6px;
+  }
+
+  .logo-link {
+    font-size: 17px;
+  }
+
+  .user-menu-header {
+    min-width: 260px;
+  }
+
+  .menu-header {
+    min-width: 260px;
+  }
+}
+
+/* Large phones / Phablets (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  .navbar {
+    min-height: 60px;
+  }
+
+  .logo-text {
+    display: inline;
+    max-width: 150px;
+  }
+
+  .navbar-container {
+    padding: 0 12px;
+  }
+
+  .navbar-right {
+    gap: 6px;
+  }
+}
+
+/* Tablets (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .navbar {
+    min-height: 64px;
+  }
+
+  .logo-text {
+    display: inline;
+    max-width: 200px;
+  }
+
+  .username {
+    display: inline;
+    max-width: 100px;
+  }
+
+  .navbar-container {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .navbar-left {
+    gap: 8px;
+  }
+
+  .navbar-right {
+    gap: 8px;
+  }
+
+  .logo-link {
+    font-size: 19px;
+    gap: 10px;
+  }
+}
+
+/* Desktop (1025px+) */
+@media (min-width: 1025px) {
+  .navbar {
+    min-height: 64px;
+  }
+
+  .logo-text {
+    display: inline;
+    max-width: none;
+  }
+
+  .username {
+    display: inline;
+    max-width: 150px;
+  }
+
+  .navbar-container {
+    padding: 0 24px;
+    gap: 16px;
+  }
+
+  .navbar-left {
+    gap: 12px;
+  }
+
+  .navbar-right {
+    gap: 12px;
+  }
+
+  .logo-link {
+    font-size: 20px;
+    gap: 12px;
+    padding: 4px 12px;
+  }
+
+  .user-button {
+    gap: 8px;
+    padding: 4px 12px;
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .navbar-container {
+    padding: 0 32px;
+  }
+
+  .username {
+    max-width: 200px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .menu-toggle,
+  .notification-button,
+  .user-button {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .navbar {
+    min-height: 48px;
+  }
+
+  .logo-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* High DPI / Retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .icon,
+  .logo-icon,
+  .menu-icon,
+  .user-avatar {
+    shape-rendering: geometricPrecision;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .logo-link,
+  .icon,
+  .menu-icon {
+    transition: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .navbar {
+    box-shadow: none;
+    position: relative;
+  }
+
+  .menu-toggle,
+  .notification-button {
+    display: none;
+  }
 }

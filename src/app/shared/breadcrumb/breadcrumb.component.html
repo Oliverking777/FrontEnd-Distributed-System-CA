@@ -1,17 +1,19 @@
-<!-- src/app/shared/components/breadcrumb/breadcrumb.component.html -->
-
-<nav class="breadcrumb" *ngIf="breadcrumbs.length > 0">
+<nav class="breadcrumb" *ngIf="breadcrumbs.length > 0" aria-label="Breadcrumb">
   <ol class="breadcrumb-list">
     <!-- Home -->
     <li class="breadcrumb-item">
-      <a class="breadcrumb-link" (click)="navigateTo('/')">
-        <mat-icon class="home-icon">home</mat-icon>
+      <a class="breadcrumb-link" (click)="navigateTo('/')" role="button" tabindex="0">
+        <svg class="home-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('home')" />
+        </svg>
       </a>
     </li>
 
     <!-- Separator -->
-    <li class="breadcrumb-separator" *ngIf="breadcrumbs.length > 0">
-      <mat-icon>chevron_right</mat-icon>
+    <li class="breadcrumb-separator" *ngIf="breadcrumbs.length > 0" aria-hidden="true">
+      <svg class="separator-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path [attr.d]="getIconPath('chevronRight')" />
+      </svg>
     </li>
 
     <!-- Breadcrumb Items -->
@@ -20,17 +22,21 @@
         <a
           *ngIf="!last"
           class="breadcrumb-link"
-          (click)="navigateTo(breadcrumb.url)">
+          (click)="navigateTo(breadcrumb.url)"
+          role="button"
+          tabindex="0">
           {{ breadcrumb.label }}
         </a>
-        <span *ngIf="last" class="breadcrumb-active">
+        <span *ngIf="last" class="breadcrumb-active" aria-current="page">
           {{ breadcrumb.label }}
         </span>
       </li>
 
       <!-- Separator (not for last item) -->
-      <li class="breadcrumb-separator" *ngIf="!last">
-        <mat-icon>chevron_right</mat-icon>
+      <li class="breadcrumb-separator" *ngIf="!last" aria-hidden="true">
+        <svg class="separator-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('chevronRight')" />
+        </svg>
       </li>
     </ng-container>
   </ol>

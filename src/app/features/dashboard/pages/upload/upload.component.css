@@ -1,7 +1,7 @@
-
 .upload-page {
   max-width: 1000px;
   margin: 0 auto;
+  padding: 16px;
 }
 
 .page-header {
@@ -10,7 +10,7 @@
 
   h1 {
     margin: 0 0 8px 0;
-    font-size: 32px;
+    font-size: clamp(24px, 5vw, 32px);
     font-weight: 600;
     color: #333;
   }
@@ -18,12 +18,12 @@
   p {
     margin: 0;
     color: #666;
-    font-size: 16px;
+    font-size: clamp(14px, 3vw, 16px);
   }
 }
 
 .upload-zone {
-  padding: 64px 32px;
+  padding: clamp(32px, 8vw, 64px) clamp(16px, 4vw, 32px);
   text-align: center;
   border: 3px dashed #e0e0e0;
   transition: all 0.3s ease;
@@ -46,15 +46,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: clamp(12px, 3vw, 16px);
 }
 
 .upload-icon {
-  font-size: 80px;
-  width: 80px;
-  height: 80px;
-  color: #2196f3;
+  width: clamp(60px, 15vw, 80px);
+  height: clamp(60px, 15vw, 80px);
   animation: float 3s ease-in-out infinite;
+}
+
+.upload-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: #2196f3;
 }
 
 @keyframes float {
@@ -64,7 +68,7 @@
 
 .upload-zone h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: clamp(18px, 4vw, 24px);
   font-weight: 600;
   color: #333;
 }
@@ -72,25 +76,32 @@
 .upload-zone p {
   margin: 0;
   color: #666;
+  font-size: clamp(14px, 3vw, 16px);
 }
 
 .upload-zone button {
-  height: 48px;
-  padding: 0 32px;
-  font-size: 16px;
+  height: clamp(40px, 10vw, 48px);
+  padding: 0 clamp(20px, 5vw, 32px);
+  font-size: clamp(14px, 3vw, 16px);
   font-weight: 600;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+.upload-zone button svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
 .upload-hint {
-  font-size: 13px !important;
+  font-size: clamp(12px, 2.5vw, 13px) !important;
   color: #999 !important;
 }
 
 .uploading-files {
-  margin-top: 32px;
+  margin-top: clamp(24px, 5vw, 32px);
 }
 
 .list-header {
@@ -98,25 +109,31 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
 
   h3 {
     margin: 0;
-    font-size: 20px;
+    font-size: clamp(18px, 4vw, 20px);
     font-weight: 600;
     color: #333;
+  }
+
+  button {
+    font-size: clamp(13px, 2.5vw, 14px);
   }
 }
 
 .file-item {
   margin-bottom: 16px;
-  padding: 20px;
+  padding: clamp(16px, 4vw, 20px);
   position: relative;
 }
 
 .file-info {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: clamp(12px, 3vw, 16px);
   margin-bottom: 12px;
 }
 
@@ -124,32 +141,34 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: clamp(40px, 10vw, 48px);
+  height: clamp(40px, 10vw, 48px);
   border-radius: 8px;
+  flex-shrink: 0;
+}
 
-  mat-icon {
-    font-size: 28px;
-    width: 28px;
-    height: 28px;
-    color: white;
-  }
+.file-icon svg {
+  width: clamp(24px, 6vw, 28px);
+  height: clamp(24px, 6vw, 28px);
+  fill: white;
 }
 
 .file-details {
   flex: 1;
+  min-width: 0;
 }
 
 .file-name {
   margin: 0 0 4px 0;
-  font-size: 16px;
+  font-size: clamp(14px, 3vw, 16px);
   font-weight: 600;
   color: #333;
+  word-break: break-word;
 }
 
 .file-size {
   margin: 0;
-  font-size: 13px;
+  font-size: clamp(12px, 2.5vw, 13px);
   color: #666;
 }
 
@@ -164,7 +183,7 @@
   }
 
   .progress-text {
-    font-size: 13px;
+    font-size: clamp(12px, 2.5vw, 13px);
     font-weight: 600;
     color: #2196f3;
     min-width: 40px;
@@ -175,19 +194,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 
   mat-chip {
     display: flex;
     align-items: center;
     gap: 4px;
-    height: 32px;
+    height: clamp(28px, 7vw, 32px);
     font-weight: 600;
+    font-size: clamp(12px, 2.5vw, 14px);
+    padding: 0 12px;
+  }
 
-    mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-    }
+  mat-chip svg {
+    width: clamp(16px, 4vw, 18px);
+    height: clamp(16px, 4vw, 18px);
+    fill: currentColor;
   }
 
   .status-uploading {
@@ -208,28 +231,48 @@
 
 .file-actions {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: clamp(12px, 3vw, 16px);
+  right: clamp(12px, 3vw, 16px);
   display: flex;
   gap: 4px;
 }
 
+.file-actions button {
+  width: clamp(32px, 8vw, 40px);
+  height: clamp(32px, 8vw, 40px);
+  padding: 0;
+  min-width: auto;
+}
+
+.file-actions svg {
+  width: clamp(18px, 4vw, 20px);
+  height: clamp(18px, 4vw, 20px);
+  fill: currentColor;
+}
+
 .error-message {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   margin-top: 12px;
   padding: 12px;
   background: #ffebee;
   border-radius: 6px;
   color: #c62828;
-  font-size: 13px;
+  font-size: clamp(12px, 2.5vw, 13px);
+}
 
-  mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-  }
+.error-message svg {
+  width: clamp(18px, 4vw, 20px);
+  height: clamp(18px, 4vw, 20px);
+  fill: currentColor;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.error-message span {
+  flex: 1;
+  word-break: break-word;
 }
 
 .view-files-action {
@@ -238,29 +281,70 @@
   margin-top: 24px;
 
   button {
-    height: 48px;
-    padding: 0 32px;
-    font-size: 16px;
+    height: clamp(40px, 10vw, 48px);
+    padding: 0 clamp(20px, 5vw, 32px);
+    font-size: clamp(14px, 3vw, 16px);
     font-weight: 600;
     display: flex;
     align-items: center;
     gap: 8px;
   }
+
+  button svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .upload-page {
+    padding: 12px;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+  }
+
   .upload-zone {
-    padding: 48px 24px;
+    border-width: 2px;
   }
 
-  .upload-icon {
-    font-size: 64px;
-    width: 64px;
-    height: 64px;
+  .file-item {
+    padding-right: 56px;
   }
 
-  .upload-zone h2 {
-    font-size: 20px;
+  .list-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .upload-page {
+    padding: 16px;
+  }
+}
+
+/* Large tablets and small laptops */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .upload-page {
+    max-width: 900px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .upload-page {
+    padding: 24px;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+  .upload-page {
+    max-width: 1200px;
   }
 }

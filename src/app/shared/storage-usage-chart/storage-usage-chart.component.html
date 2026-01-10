@@ -1,5 +1,3 @@
-<!-- src/app/shared/components/storage-usage-chart/storage-usage-chart.component.html -->
-
 <div class="storage-chart" [ngClass]="getSizeClass()">
   <div class="chart-container">
     <!-- SVG Circle Chart -->
@@ -54,7 +52,9 @@
 
     <!-- Quota Exceeded Warning -->
     <div class="quota-warning" *ngIf="quotaInfo.quotaExceeded">
-      <mat-icon>warning</mat-icon>
+      <svg class="warning-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path [attr.d]="warningIcon" />
+      </svg>
       <span>Quota Exceeded!</span>
     </div>
   </div>

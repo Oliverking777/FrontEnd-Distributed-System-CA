@@ -1,7 +1,7 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
 import { SharedModule } from '../../../../shared/shared.module';
 import { FileService } from '../../../../core/services/file.service';
@@ -9,16 +9,23 @@ import { NotificationService } from '../../../../core/services/notification.serv
 import { FileListItemResponse, FileSearchRequest } from '../../../../core/models/file.model';
 import { PageResponse } from '../../../../core/models/common.mode';
 import { ConfirmDialogComponent } from './../../../../shared/confirm-dialog/confirm-dialog.component';
+import { SvgIconComponent } from '../../../../shared/svg-icon/svg-icon.component';
 import { debounceTime, distinctUntilChanged, finalize } from 'rxjs/operators';
 
 /**
  * My Files Component
- * List, search, and manage user files
+ * Responsive file management with SVG icons
  */
 @Component({
   selector: 'app-my-files',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SharedModule, MatPaginatorModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    SharedModule,
+    MatPaginatorModule,
+    SvgIconComponent
+  ],
   templateUrl: './my-files.component.html',
   styleUrls: ['./my-files.component.css']
 })
@@ -35,7 +42,7 @@ export class MyFilesComponent implements OnInit {
   // Track files being downloaded
   downloadingFiles = new Set<string>();
 
-  // Pagination
+  // Pagination - Responsive defaults
   totalElements = 0;
   pageSize = 12;
   pageIndex = 0;
@@ -51,15 +58,58 @@ export class MyFilesComponent implements OnInit {
   statusOptions = ['ALL', 'ACTIVE', 'UPLOADING', 'DELETED', 'CORRUPTED'];
   typeOptions = ['ALL', 'IMAGE', 'VIDEO', 'DOCUMENT', 'ARCHIVE', 'OTHER'];
 
+  // Responsive properties
+  isMobile = false;
+  isTablet = false;
+  screenWidth = 0;
+
   constructor(
     private fileService: FileService,
     private notificationService: NotificationService,
     private dialog: MatDialog
-  ) {}
+  ) {
+    this.checkScreenSize();
+  }
 
   ngOnInit(): void {
     this.loadFiles();
     this.setupSearch();
+    this.adjustPaginationForScreen();
+  }
+
+  /**
+   * Listen to window resize events
+   */
+  @HostListener('window:resize', ['$event'])
+  onResize(event?: any): void {
+    this.checkScreenSize();
+    this.adjustPaginationForScreen();
+  }
+
+  /**
+   * Check screen size and set responsive flags
+   */
+  private checkScreenSize(): void {
+    this.screenWidth = window.innerWidth;
+    this.isMobile = this.screenWidth < 768;
+    this.isTablet = this.screenWidth >= 768 && this.screenWidth < 1024;
+  }
+
+  /**
+   * Adjust pagination settings based on screen size
+   */
+  private adjustPaginationForScreen(): void {
+    if (this.isMobile) {
+      // On mobile, show fewer items per page
+      if (this.pageSize > 6) {
+        this.pageSize = 6;
+      }
+    } else if (this.isTablet) {
+      // On tablet, moderate number
+      if (this.pageSize < 6) {
+        this.pageSize = 12;
+      }
+    }
   }
 
   /**
@@ -147,10 +197,15 @@ export class MyFilesComponent implements OnInit {
   /**
    * Handle page change event
    */
-  onPageChange(event: any): void {
+  onPageChange(event: PageEvent): void {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
     this.loadFiles();
+
+    // Scroll to top on page change for better UX
+    if (this.isMobile || this.isTablet) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   /**
@@ -163,7 +218,12 @@ export class MyFilesComponent implements OnInit {
     }
 
     this.downloadingFiles.add(file.id);
-    this.notificationService.info(`Downloading ${file.fileName}...`);
+
+    // Show different messages based on screen size
+    const message = this.isMobile
+      ? `Downloading...`
+      : `Downloading ${file.fileName}...`;
+    this.notificationService.info(message);
 
     this.fileService.downloadFile(file.id)
       .pipe(
@@ -187,7 +247,10 @@ export class MyFilesComponent implements OnInit {
           document.body.removeChild(link);
           window.URL.revokeObjectURL(url);
 
-          this.notificationService.success(`${file.fileName} downloaded successfully`);
+          const successMsg = this.isMobile
+            ? 'Download complete'
+            : `${file.fileName} downloaded successfully`;
+          this.notificationService.success(successMsg);
         },
         error: (error) => {
           console.error('Failed to download file:', error);
@@ -200,6 +263,9 @@ export class MyFilesComponent implements OnInit {
    * Delete file with confirmation
    */
   onDeleteFile(file: FileListItemResponse): void {
+    // Adjust dialog width for mobile
+    const dialogWidth = this.isMobile ? '90vw' : '450px';
+
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
         title: 'Delete File',
@@ -208,7 +274,8 @@ export class MyFilesComponent implements OnInit {
         cancelText: 'Cancel',
         confirmColor: 'warn'
       },
-      width: '450px',
+      width: dialogWidth,
+      maxWidth: '95vw',
       disableClose: false
     });
 
@@ -238,7 +305,10 @@ export class MyFilesComponent implements OnInit {
       )
       .subscribe({
         next: (response) => {
-          this.notificationService.success(`${file.fileName} deleted successfully`);
+          const successMsg = this.isMobile
+            ? 'File deleted'
+            : `${file.fileName} deleted successfully`;
+          this.notificationService.success(successMsg);
 
           // Remove file from current view immediately
           this.files = this.files.filter(f => f.id !== file.id);
@@ -268,17 +338,14 @@ export class MyFilesComponent implements OnInit {
    * View file details
    */
   onViewFile(file: FileListItemResponse): void {
-    // Navigate to file details or open dialog
     console.log('View file:', file);
     this.notificationService.info('File details view coming soon');
-    // TODO: Implement file details dialog or navigation
   }
 
   /**
    * Rename file
    */
   onRenameFile(file: FileListItemResponse): void {
-    // TODO: Implement rename dialog
     console.log('Rename file:', file);
     this.notificationService.info('Rename functionality coming soon');
   }
@@ -350,6 +417,11 @@ export class MyFilesComponent implements OnInit {
         break;
     }
 
+    // Shorten error messages on mobile
+    if (this.isMobile && errorMessage.length > 60) {
+      errorMessage = errorMessage.substring(0, 57) + '...';
+    }
+
     this.notificationService.error(errorMessage);
   }
 
@@ -372,21 +444,27 @@ export class MyFilesComponent implements OnInit {
     // Handle specific error cases for deletion
     switch (error.status) {
       case 403:
-        errorMessage = `You do not have permission to delete ${fileName}`;
+        errorMessage = this.isMobile
+          ? 'Permission denied'
+          : `You do not have permission to delete ${fileName}`;
         break;
       case 404:
-        errorMessage = `${fileName} not found. It may have already been deleted`;
+        errorMessage = this.isMobile
+          ? 'File not found'
+          : `${fileName} not found. It may have already been deleted`;
         // Reload to refresh the list
         this.loadFiles();
         break;
       case 409:
-        errorMessage = `Cannot delete ${fileName}. It may be in use or locked`;
+        errorMessage = this.isMobile
+          ? 'Cannot delete file'
+          : `Cannot delete ${fileName}. It may be in use or locked`;
         break;
       case 500:
-        errorMessage = 'Server error occurred while deleting file. Please try again later';
+        errorMessage = 'Server error. Please try again later';
         break;
       case 0:
-        errorMessage = 'Cannot connect to server. Please check your internet connection.';
+        errorMessage = 'Cannot connect to server';
         break;
     }
 
@@ -394,7 +472,18 @@ export class MyFilesComponent implements OnInit {
   }
 
   /**
-   * Get file icon
+   * Get file icon name for SVG component
+   */
+  getFileIconName(contentType: string): string {
+    if (contentType.startsWith('image/')) return 'image';
+    if (contentType.startsWith('video/')) return 'video';
+    if (contentType.includes('pdf') || contentType.includes('document')) return 'document';
+    if (contentType.includes('zip') || contentType.includes('archive')) return 'archive';
+    return 'file';
+  }
+
+  /**
+   * Get file icon (legacy support)
    */
   getFileIcon(contentType: string): string {
     return this.fileService.getFileIcon(contentType);
@@ -405,5 +494,17 @@ export class MyFilesComponent implements OnInit {
    */
   getFileColor(contentType: string): string {
     return this.fileService.getFileColor(contentType);
+  }
+
+  /**
+   * Get responsive page size options
+   */
+  getPageSizeOptions(): number[] {
+    if (this.isMobile) {
+      return [6, 12, 24];
+    } else if (this.isTablet) {
+      return [6, 12, 24, 48];
+    }
+    return [6, 12, 24, 48];
   }
 }

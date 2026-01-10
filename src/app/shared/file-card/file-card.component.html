@@ -1,9 +1,9 @@
-<!-- src/app/shared/components/file-card/file-card.component.html -->
-
 <mat-card class="file-card" (click)="onView()">
   <!-- File Icon -->
   <div class="file-icon-container" [style.background-color]="getFileColor()">
-    <mat-icon class="file-icon">{{ getFileIcon() }}</mat-icon>
+    <svg class="file-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path [attr.d]="getIconPath(getFileIcon())" />
+    </svg>
   </div>
 
   <!-- File Content -->
@@ -16,17 +16,23 @@
     <!-- File Info -->
     <div class="file-info">
       <div class="file-info-item">
-        <mat-icon class="info-icon">storage</mat-icon>
+        <svg class="info-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('storage')" />
+        </svg>
         <span>{{ file.fileSizeFormatted }}</span>
       </div>
 
       <div class="file-info-item">
-        <mat-icon class="info-icon">schedule</mat-icon>
+        <svg class="info-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('schedule')" />
+        </svg>
         <span>{{ file.uploadedAt | timeAgo }}</span>
       </div>
 
       <div class="file-info-item" *ngIf="showOwner">
-        <mat-icon class="info-icon">person</mat-icon>
+        <svg class="info-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('person')" />
+        </svg>
         <span>{{ file.ownerUsername }}</span>
       </div>
     </div>
@@ -37,7 +43,9 @@
         {{ file.status }}
       </mat-chip>
       <mat-chip class="replication-chip">
-        <mat-icon class="chip-icon">content_copy</mat-icon>
+        <svg class="chip-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('copy')" />
+        </svg>
         {{ file.replicationFactor }}x
       </mat-chip>
     </div>
@@ -49,24 +57,33 @@
       mat-icon-button
       color="primary"
       (click)="onDownload($event)"
-      matTooltip="Download">
-      <mat-icon>download</mat-icon>
+      matTooltip="Download"
+      aria-label="Download file">
+      <svg class="action-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path [attr.d]="getIconPath('download')" />
+      </svg>
     </button>
 
     <button
       mat-icon-button
       color="accent"
       (click)="onRename($event)"
-      matTooltip="Rename">
-      <mat-icon>edit</mat-icon>
+      matTooltip="Rename"
+      aria-label="Rename file">
+      <svg class="action-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path [attr.d]="getIconPath('edit')" />
+      </svg>
     </button>
 
     <button
       mat-icon-button
       color="warn"
       (click)="onDelete($event)"
-      matTooltip="Delete">
-      <mat-icon>delete</mat-icon>
+      matTooltip="Delete"
+      aria-label="Delete file">
+      <svg class="action-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path [attr.d]="getIconPath('deleteIcon')" />
+      </svg>
     </button>
   </mat-card-actions>
 </mat-card>

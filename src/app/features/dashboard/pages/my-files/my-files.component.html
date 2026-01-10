@@ -6,7 +6,11 @@
       <p>Manage and organize your uploaded files</p>
     </div>
     <button mat-raised-button color="primary" routerLink="/dashboard/upload">
-      <mat-icon>cloud_upload</mat-icon>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="17 8 12 3 7 8"/>
+        <line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
       Upload File
     </button>
   </div>
@@ -18,9 +22,17 @@
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>Search files</mat-label>
         <input matInput [formControl]="searchControl" placeholder="Search by filename...">
-        <mat-icon matPrefix>search</mat-icon>
+        <span matPrefix class="icon-prefix">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </span>
         <button mat-icon-button matSuffix *ngIf="searchControl.value" (click)="clearSearch()">
-          <mat-icon>clear</mat-icon>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
       </mat-form-field>
 
@@ -56,12 +68,20 @@
 
     <!-- Empty State -->
     <div *ngIf="!isLoading && files.length === 0" class="empty-state">
-      <mat-icon>cloud_off</mat-icon>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+        <line x1="12" y1="2" x2="12" y2="6"/>
+        <line x1="12" y1="18" x2="12" y2="22"/>
+      </svg>
       <h2>No Files Found</h2>
       <p *ngIf="searchControl.value">Try adjusting your search or filters</p>
       <p *ngIf="!searchControl.value">Upload your first file to get started</p>
       <button mat-raised-button color="primary" routerLink="/dashboard/upload">
-        <mat-icon>cloud_upload</mat-icon>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
         Upload File
       </button>
     </div>

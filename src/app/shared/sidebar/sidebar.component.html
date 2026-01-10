@@ -1,3 +1,9 @@
+<!-- Backdrop for mobile -->
+<div class="sidebar-backdrop"
+     [class.show]="isOpen && isMobile"
+     (click)="closeSidebar()">
+</div>
+
 <div class="sidebar" [class.sidebar-open]="isOpen">
   <!-- User Menu Section -->
   <div class="sidebar-section">
@@ -8,8 +14,11 @@
         *ngFor="let item of userMenuItems"
         [routerLink]="item.route"
         routerLinkActive="active"
-        class="sidebar-item">
-        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        class="sidebar-item"
+        (click)="onMenuItemClick()">
+        <svg class="icon" matListItemIcon viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath(item.icon)" />
+        </svg>
         <span matListItemTitle>{{ item.label }}</span>
       </a>
     </mat-nav-list>
@@ -25,8 +34,11 @@
         *ngFor="let item of adminMenuItems"
         [routerLink]="item.route"
         routerLinkActive="active"
-        class="sidebar-item admin-item">
-        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        class="sidebar-item admin-item"
+        (click)="onMenuItemClick()">
+        <svg class="icon" matListItemIcon viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath(item.icon)" />
+        </svg>
         <span matListItemTitle>{{ item.label }}</span>
       </a>
     </mat-nav-list>

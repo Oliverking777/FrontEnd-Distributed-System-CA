@@ -5,6 +5,7 @@ import { SharedModule } from '../../../../shared/shared.module';
 import { UserService } from '../../../../core/services/user.service';
 import { NotificationService } from '../../../../core/services/notification.service';
 import { UserProfileResponse } from '../../../../core/models/user.model';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 /**
  * Profile Component
@@ -30,7 +31,8 @@ export class ProfileComponent implements OnInit {
 
   constructor(
     private userService: UserService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit(): void {
@@ -71,6 +73,29 @@ export class ProfileComponent implements OnInit {
 
   getAccountStatusText(): string {
     return this.userProfile?.isActive ? 'Active' : 'Inactive';
+  }
+
+  getStatIconSvg(iconName: string): SafeHtml {
+    let svgPath = '';
+
+    switch (iconName) {
+      case 'upload_file':
+        svgPath = '<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15.01l1.41 1.41L11 14.84V19h2v-4.16l1.59 1.59L16 15.01 12.01 11z"/>';
+        break;
+      case 'download':
+        svgPath = '<path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>';
+        break;
+      case 'folder_open':
+        svgPath = '<path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/>';
+        break;
+      case 'delete':
+        svgPath = '<path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>';
+        break;
+      default:
+        svgPath = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>';
+    }
+
+    return this.sanitizer.bypassSecurityTrustHtml(svgPath);
   }
 
   formatDate(date: Date | null): string {

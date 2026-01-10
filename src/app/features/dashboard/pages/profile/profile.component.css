@@ -1,8 +1,7 @@
-/* src/app/features/dashboard/pages/profile/profile.component.scss */
-
 .profile-page {
   max-width: 1200px;
   margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px);
 }
 
 .loading-container {
@@ -10,70 +9,77 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 80px;
+  padding: clamp(40px, 10vw, 80px);
   text-align: center;
 
   p {
     margin-top: 16px;
     color: #666;
+    font-size: clamp(14px, 3vw, 16px);
   }
 }
 
 .profile-content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: clamp(16px, 4vw, 24px);
 }
 
 .profile-header-card {
-  padding: 32px;
+  padding: clamp(20px, 5vw, 32px);
 }
 
 .profile-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 24px;
+  gap: clamp(16px, 4vw, 24px);
+  flex-wrap: wrap;
 }
 
 .avatar-section {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(16px, 4vw, 24px);
+  flex: 1;
+  min-width: 0;
 }
 
 .avatar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 120px;
-  height: 120px;
+  width: clamp(80px, 20vw, 120px);
+  height: clamp(80px, 20vw, 120px);
   border-radius: 50%;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  flex-shrink: 0;
+}
 
-  mat-icon {
-    font-size: 80px;
-    width: 80px;
-    height: 80px;
-    color: white;
-  }
+.avatar svg {
+  width: clamp(60px, 15vw, 80px);
+  height: clamp(60px, 15vw, 80px);
+  fill: white;
 }
 
 .user-info {
   flex: 1;
+  min-width: 0;
 }
 
 .username {
   margin: 0 0 8px 0;
-  font-size: 32px;
+  font-size: clamp(24px, 5vw, 32px);
   font-weight: 600;
   color: #333;
+  word-break: break-word;
 }
 
 .email {
-  margin: 0 0 16px 0;
-  font-size: 16px;
+  margin: 0 0 clamp(12px, 3vw, 16px) 0;
+  font-size: clamp(14px, 3vw, 16px);
   color: #666;
+  word-break: break-word;
 }
 
 .badges {
@@ -85,14 +91,16 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    height: 32px;
+    height: clamp(28px, 7vw, 32px);
     font-weight: 600;
+    font-size: clamp(12px, 2.5vw, 14px);
+    padding: 0 12px;
+  }
 
-    mat-icon {
-      font-size: 18px;
-      width: 18px;
-      height: 18px;
-    }
+  mat-chip svg {
+    width: clamp(16px, 4vw, 18px);
+    height: clamp(16px, 4vw, 18px);
+    fill: currentColor;
   }
 
   .status-chip {
@@ -101,20 +109,29 @@
 }
 
 .actions {
+  flex-shrink: 0;
+
   button {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 48px;
-    padding: 0 24px;
+    height: clamp(40px, 10vw, 48px);
+    padding: 0 clamp(16px, 4vw, 24px);
     font-weight: 600;
+    font-size: clamp(14px, 3vw, 16px);
+  }
+
+  button svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
   }
 }
 
 .content-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: clamp(16px, 4vw, 24px);
 }
 
 .info-card,
@@ -122,18 +139,20 @@
 .statistics-card,
 .activity-card {
   mat-card-header {
-    margin-bottom: 24px;
+    margin-bottom: clamp(16px, 4vw, 24px);
 
     mat-card-title {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 20px;
+      font-size: clamp(18px, 4vw, 20px);
       font-weight: 600;
+    }
 
-      mat-icon {
-        color: #2196f3;
-      }
+    mat-card-title svg {
+      width: clamp(20px, 5vw, 24px);
+      height: clamp(20px, 5vw, 24px);
+      fill: #2196f3;
     }
   }
 }
@@ -141,16 +160,18 @@
 .info-list {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: clamp(12px, 3vw, 20px);
 }
 
 .info-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px;
+  padding: clamp(12px, 3vw, 16px);
   background: #f9f9f9;
   border-radius: 8px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .info-label {
@@ -159,33 +180,35 @@
   gap: 8px;
   font-weight: 600;
   color: #666;
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 14px);
+}
 
-  mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-    color: #999;
-  }
+.info-label svg {
+  width: clamp(18px, 4vw, 20px);
+  height: clamp(18px, 4vw, 20px);
+  fill: #999;
+  flex-shrink: 0;
 }
 
 .info-value {
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 14px);
   color: #333;
   font-weight: 500;
+  text-align: right;
+  word-break: break-word;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: clamp(16px, 4vw, 24px);
 }
 
 .stat-box {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px;
+  gap: clamp(12px, 3vw, 16px);
+  padding: clamp(16px, 4vw, 20px);
   background: #f9f9f9;
   border-radius: 8px;
   transition: transform 0.2s ease;
@@ -200,45 +223,49 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: clamp(48px, 12vw, 56px);
+  height: clamp(48px, 12vw, 56px);
   border-radius: 12px;
   background: #2196f3;
+  flex-shrink: 0;
+}
 
-  mat-icon {
-    font-size: 28px;
-    width: 28px;
-    height: 28px;
-    color: white;
-  }
+.stat-icon svg {
+  width: clamp(24px, 6vw, 28px);
+  height: clamp(24px, 6vw, 28px);
+  fill: white;
 }
 
 .stat-info {
+  flex: 1;
+  min-width: 0;
+
   h3 {
     margin: 0 0 4px 0;
-    font-size: 28px;
+    font-size: clamp(24px, 5vw, 28px);
     font-weight: 700;
     color: #333;
   }
 
   p {
     margin: 0;
-    font-size: 13px;
+    font-size: clamp(12px, 2.5vw, 13px);
     color: #666;
+    word-break: break-word;
   }
 }
 
 .activity-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(12px, 3vw, 16px);
 }
 
 .activity-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
+  gap: clamp(12px, 3vw, 16px);
+  padding: clamp(12px, 3vw, 16px);
   background: #f9f9f9;
   border-radius: 8px;
 }
@@ -247,15 +274,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: clamp(40px, 10vw, 48px);
+  height: clamp(40px, 10vw, 48px);
   border-radius: 50%;
+  flex-shrink: 0;
 
-  mat-icon {
-    font-size: 24px;
-    width: 24px;
-    height: 24px;
-    color: white;
+  svg {
+    width: clamp(20px, 5vw, 24px);
+    height: clamp(20px, 5vw, 24px);
+    fill: white;
   }
 
   &.upload {
@@ -273,50 +300,114 @@
 
 .activity-details {
   flex: 1;
+  min-width: 0;
 }
 
 .activity-title {
   margin: 0 0 4px 0;
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 14px);
   font-weight: 600;
   color: #333;
 }
 
 .activity-time {
   margin: 0;
-  font-size: 13px;
+  font-size: clamp(12px, 2.5vw, 13px);
   color: #666;
+  word-break: break-word;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .profile-page {
+    padding: 12px;
+  }
+
   .profile-header {
     flex-direction: column;
-    align-items: flex-start;
-
-    .actions {
-      width: 100%;
-
-      button {
-        width: 100%;
-      }
-    }
+    align-items: stretch;
   }
 
   .avatar-section {
     flex-direction: column;
     text-align: center;
+    align-items: center;
   }
 
-  .content-grid {
-    grid-template-columns: 1fr;
+  .user-info {
+    text-align: center;
+  }
+
+  .badges {
+    justify-content: center;
+  }
+
+  .actions {
+    width: 100%;
+
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .info-value {
+    text-align: left;
   }
 
   .stats-grid {
     grid-template-columns: 1fr;
   }
+}
 
-  .username {
-    font-size: 24px;
+/* Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    width: 100%;
+
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Large tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .profile-page {
+    max-width: 900px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .profile-page {
+    padding: 24px;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1440px) {
+  .profile-page {
+    max-width: 1400px;
   }
 }

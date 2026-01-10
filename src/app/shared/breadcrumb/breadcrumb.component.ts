@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
-import { MatIconModule } from '@angular/material/icon';
 import { filter, distinctUntilChanged } from 'rxjs/operators';
 
 export interface Breadcrumb {
@@ -17,14 +16,19 @@ export interface Breadcrumb {
   selector: 'app-breadcrumb',
   standalone: true,
   imports: [
-    CommonModule,
-    MatIconModule
+    CommonModule
   ],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.css'
 })
 export class BreadcrumbComponent implements OnInit {
   breadcrumbs: Breadcrumb[] = [];
+
+  // SVG icon paths
+  icons = {
+    home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+    chevronRight: 'M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'
+  };
 
   // Route label mapping
   private readonly routeLabels: { [key: string]: string } = {
@@ -125,5 +129,9 @@ export class BreadcrumbComponent implements OnInit {
    */
   navigateTo(url: string): void {
     this.router.navigate([url]);
+  }
+
+  getIconPath(iconName: string): string {
+    return this.icons[iconName as keyof typeof this.icons] || '';
   }
 }

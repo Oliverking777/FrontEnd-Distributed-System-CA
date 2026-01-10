@@ -1,6 +1,7 @@
 .my-files-page {
   max-width: 1400px;
   margin: 0 auto;
+  padding: 16px;
 }
 
 .page-header {
@@ -30,6 +31,12 @@
     height: 48px;
     padding: 0 24px;
     font-weight: 600;
+    white-space: nowrap;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
   }
 }
 
@@ -49,9 +56,27 @@
 }
 
 .search-field {
-  mat-icon {
+  position: relative;
+
+  svg {
+    width: 20px;
+    height: 20px;
     color: #666;
   }
+
+  button {
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.icon-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: #666;
 }
 
 .files-container {
@@ -67,8 +92,7 @@
   padding: 80px 24px;
   text-align: center;
 
-  mat-icon {
-    font-size: 80px;
+  svg {
     width: 80px;
     height: 80px;
     color: #9e9e9e;
@@ -86,12 +110,19 @@
     margin: 0 0 24px 0;
     color: #666;
     font-size: 14px;
+    max-width: 400px;
   }
 
   button {
     display: flex;
     align-items: center;
     gap: 8px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+    }
   }
 }
 
@@ -108,28 +139,182 @@
   padding: 16px;
 }
 
-/* Responsive */
-@media (max-width: 1024px) {
+/* Tablet Landscape */
+@media (max-width: 1200px) {
+  .my-files-page {
+    padding: 12px;
+  }
+
   .files-grid {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
   }
 }
 
+/* Tablet Portrait */
+@media (max-width: 1024px) {
+  .page-header {
+    h1 {
+      font-size: 24px;
+    }
+  }
+
+  .files-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .filters-container {
+    grid-template-columns: 1fr 1fr;
+
+    .search-field {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* Mobile Landscape / Small Tablet */
 @media (max-width: 768px) {
+  .my-files-page {
+    padding: 8px;
+  }
+
   .page-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 12px;
+
+    h1 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 13px;
+    }
 
     button {
       width: 100%;
+      justify-content: center;
     }
   }
 
   .filters-container {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .files-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .loading-state,
+  .empty-state {
+    padding: 60px 16px;
+
+    svg {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .pagination-card {
+    padding: 12px 8px;
+  }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+  .my-files-page {
+    padding: 4px;
+  }
+
+  .page-header {
+    margin-bottom: 16px;
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+
+    button {
+      height: 44px;
+      padding: 0 16px;
+      font-size: 14px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  .filters-card {
+    margin-bottom: 16px;
+  }
+
+  .loading-state,
+  .empty-state {
+    padding: 40px 12px;
+
+    svg {
+      width: 50px;
+      height: 50px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    button {
+      width: 100%;
+      height: 44px;
+    }
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+  .page-header {
+    h1 {
+      font-size: 18px;
+    }
+
+    button {
+      height: 40px;
+      font-size: 13px;
+    }
+  }
+
+  .loading-state,
+  .empty-state {
+    h2 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+}
+
+/* Ensure proper spacing on very large screens */
+@media (min-width: 1600px) {
+  .files-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
   }
 }

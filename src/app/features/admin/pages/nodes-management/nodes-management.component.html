@@ -13,7 +13,9 @@
       <mat-form-field appearance="outline" class="search-field">
         <mat-label>Search nodes</mat-label>
         <input matInput [formControl]="searchControl" placeholder="Search by node name or ID...">
-        <mat-icon matPrefix>search</mat-icon>
+        <svg class="prefix-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path [attr.d]="getIconPath('search')" />
+        </svg>
       </mat-form-field>
 
       <mat-form-field appearance="outline">
@@ -35,7 +37,9 @@
 
   <!-- Empty State -->
   <div *ngIf="!isLoading && filteredNodes.length === 0" class="empty-state">
-    <mat-icon>dns</mat-icon>
+    <svg class="empty-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path [attr.d]="getIconPath('dns')" />
+    </svg>
     <h2>No Nodes Found</h2>
     <p *ngIf="searchControl.value || selectedStatus !== 'ALL'">Try adjusting your filters</p>
     <p *ngIf="!searchControl.value && selectedStatus === 'ALL'">No storage nodes registered</p>
@@ -47,7 +51,9 @@
       <!-- Node Header -->
       <div class="node-header">
         <div class="node-title">
-          <mat-icon class="node-icon">dns</mat-icon>
+          <svg class="node-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('dns')" />
+          </svg>
           <div>
             <h3>{{ node.nodeName }}</h3>
             <p class="node-id">{{ node.nodeId }}</p>
@@ -65,7 +71,9 @@
         <!-- Storage -->
         <div class="stat-item">
           <div class="stat-label">
-            <mat-icon>storage</mat-icon>
+            <svg class="stat-label-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('storage')" />
+            </svg>
             <span>Storage</span>
           </div>
           <div class="stat-value">
@@ -85,14 +93,18 @@
         <!-- Files & Chunks -->
         <div class="stat-row">
           <div class="stat-box">
-            <mat-icon>insert_drive_file</mat-icon>
+            <svg class="stat-box-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('file')" />
+            </svg>
             <div>
               <h4>{{ node.totalFiles }}</h4>
               <p>Total Files</p>
             </div>
           </div>
           <div class="stat-box">
-            <mat-icon>view_module</mat-icon>
+            <svg class="stat-box-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('viewModule')" />
+            </svg>
             <div>
               <h4>{{ node.totalChunks }}</h4>
               <p>Total Chunks</p>
@@ -102,9 +114,9 @@
 
         <!-- Health Status -->
         <div class="health-status">
-          <mat-icon [style.color]="getHealthColor(node.isHealthy)">
-            {{ getHealthIcon(node.isHealthy) }}
-          </mat-icon>
+          <svg class="health-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" [style.fill]="getHealthColor(node.isHealthy)">
+            <path [attr.d]="getIconPath(getHealthIcon(node.isHealthy))" />
+          </svg>
           <div class="health-info">
             <span class="health-label">Health Status:</span>
             <span class="health-value" [style.color]="getHealthColor(node.isHealthy)">
@@ -115,19 +127,25 @@
 
         <!-- Last Heartbeat -->
         <div class="heartbeat-info">
-          <mat-icon>favorite</mat-icon>
+          <svg class="heartbeat-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('favorite')" />
+          </svg>
           <span>Last heartbeat: {{ node.lastHeartbeat | timeAgo }}</span>
         </div>
       </div>
 
       <!-- Node Actions -->
       <mat-card-actions class="node-actions">
-        <button mat-button color="primary">
-          <mat-icon>visibility</mat-icon>
+        <button mat-button color="primary" aria-label="View node details">
+          <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('visibility')" />
+          </svg>
           View Details
         </button>
-        <button mat-button color="warn" (click)="onDeleteNode(node)">
-          <mat-icon>delete</mat-icon>
+        <button mat-button color="warn" (click)="onDeleteNode(node)" aria-label="Delete node">
+          <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('delete')" />
+          </svg>
           Delete
         </button>
       </mat-card-actions>
@@ -135,28 +153,30 @@
   </div>
 
   <!-- Summary Stats -->
-<mat-card class="summary-card" *ngIf="!isLoading && nodes.length > 0">
-  <h3>
-    <mat-icon>analytics</mat-icon>
-    Network Summary
-  </h3>
-  <div class="summary-grid">
-    <div class="summary-item">
-      <h4>{{ nodes.length }}</h4>
-      <p>Total Nodes</p>
+  <mat-card class="summary-card" *ngIf="!isLoading && nodes.length > 0">
+    <h3>
+      <svg class="summary-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path [attr.d]="getIconPath('analytics')" />
+      </svg>
+      Network Summary
+    </h3>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <h4>{{ nodes.length }}</h4>
+        <p>Total Nodes</p>
+      </div>
+      <div class="summary-item">
+        <h4>{{ onlineNodesCount }}</h4>
+        <p>Online Nodes</p>
+      </div>
+      <div class="summary-item">
+        <h4>{{ totalFilesCount }}</h4>
+        <p>Total Files</p>
+      </div>
+      <div class="summary-item">
+        <h4>{{ totalChunksCount }}</h4>
+        <p>Total Chunks</p>
+      </div>
     </div>
-    <div class="summary-item">
-      <h4>{{ onlineNodesCount }}</h4>
-      <p>Online Nodes</p>
-    </div>
-    <div class="summary-item">
-      <h4>{{ totalFilesCount }}</h4>
-      <p>Total Files</p>
-    </div>
-    <div class="summary-item">
-      <h4>{{ totalChunksCount }}</h4>
-      <p>Total Chunks</p>
-    </div>
-  </div>
-</mat-card>
+  </mat-card>
 </div>

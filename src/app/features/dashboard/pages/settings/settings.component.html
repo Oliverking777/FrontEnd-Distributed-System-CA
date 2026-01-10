@@ -11,7 +11,9 @@
     <mat-card class="settings-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>person</mat-icon>
+          <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('person')" />
+          </svg>
           Account Information
         </mat-card-title>
         <mat-card-subtitle>Update your account details</mat-card-subtitle>
@@ -26,7 +28,9 @@
               matInput
               [value]="userProfile?.username"
               readonly>
-            <mat-icon matPrefix>badge</mat-icon>
+            <svg class="field-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('badge')" />
+            </svg>
             <mat-hint>Username cannot be changed</mat-hint>
           </mat-form-field>
 
@@ -38,7 +42,9 @@
               type="email"
               formControlName="email"
               placeholder="Enter your email">
-            <mat-icon matPrefix>email</mat-icon>
+            <svg class="field-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('email')" />
+            </svg>
             <mat-error *ngIf="accountForm.get('email')?.invalid">
               {{ getFormError(accountForm, 'email') }}
             </mat-error>
@@ -51,7 +57,9 @@
               matInput
               [value]="userProfile?.role"
               readonly>
-            <mat-icon matPrefix>shield</mat-icon>
+            <svg class="field-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('shield')" />
+            </svg>
           </mat-form-field>
 
           <!-- Submit Button -->
@@ -60,8 +68,11 @@
               mat-raised-button
               color="primary"
               type="submit"
-              [disabled]="accountForm.invalid || isUpdatingAccount">
-              <mat-icon *ngIf="!isUpdatingAccount">save</mat-icon>
+              [disabled]="accountForm.invalid || isUpdatingAccount"
+              aria-label="Save account changes">
+              <svg *ngIf="!isUpdatingAccount" class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path [attr.d]="getIconPath('save')" />
+              </svg>
               <mat-spinner *ngIf="isUpdatingAccount" diameter="20"></mat-spinner>
               <span *ngIf="!isUpdatingAccount">Save Changes</span>
             </button>
@@ -74,7 +85,9 @@
     <mat-card class="settings-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>lock</mat-icon>
+          <svg class="title-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('lock')" />
+          </svg>
           Change Password
         </mat-card-title>
         <mat-card-subtitle>Update your password to keep your account secure</mat-card-subtitle>
@@ -90,13 +103,18 @@
               [type]="hideCurrentPassword ? 'password' : 'text'"
               formControlName="currentPassword"
               placeholder="Enter current password">
-            <mat-icon matPrefix>lock</mat-icon>
+            <svg class="field-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('lock')" />
+            </svg>
             <button
               mat-icon-button
               matSuffix
               type="button"
-              (click)="hideCurrentPassword = !hideCurrentPassword">
-              <mat-icon>{{ hideCurrentPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              (click)="hideCurrentPassword = !hideCurrentPassword"
+              [attr.aria-label]="hideCurrentPassword ? 'Show password' : 'Hide password'">
+              <svg class="suffix-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path [attr.d]="getIconPath(hideCurrentPassword ? 'visibilityOff' : 'visibility')" />
+              </svg>
             </button>
             <mat-error *ngIf="passwordForm.get('currentPassword')?.invalid">
               {{ getFormError(passwordForm, 'currentPassword') }}
@@ -111,13 +129,18 @@
               [type]="hideNewPassword ? 'password' : 'text'"
               formControlName="newPassword"
               placeholder="Enter new password">
-            <mat-icon matPrefix>lock_reset</mat-icon>
+            <svg class="field-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('lockReset')" />
+            </svg>
             <button
               mat-icon-button
               matSuffix
               type="button"
-              (click)="hideNewPassword = !hideNewPassword">
-              <mat-icon>{{ hideNewPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              (click)="hideNewPassword = !hideNewPassword"
+              [attr.aria-label]="hideNewPassword ? 'Show password' : 'Hide password'">
+              <svg class="suffix-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path [attr.d]="getIconPath(hideNewPassword ? 'visibilityOff' : 'visibility')" />
+              </svg>
             </button>
             <mat-hint>Minimum 6 characters with uppercase, lowercase, and number</mat-hint>
             <mat-error *ngIf="passwordForm.get('newPassword')?.invalid">
@@ -133,13 +156,18 @@
               [type]="hideConfirmPassword ? 'password' : 'text'"
               formControlName="confirmPassword"
               placeholder="Re-enter new password">
-            <mat-icon matPrefix>lock_check</mat-icon>
+            <svg class="field-icon" matPrefix viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('lockCheck')" />
+            </svg>
             <button
               mat-icon-button
               matSuffix
               type="button"
-              (click)="hideConfirmPassword = !hideConfirmPassword">
-              <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              (click)="hideConfirmPassword = !hideConfirmPassword"
+              [attr.aria-label]="hideConfirmPassword ? 'Show password' : 'Hide password'">
+              <svg class="suffix-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path [attr.d]="getIconPath(hideConfirmPassword ? 'visibilityOff' : 'visibility')" />
+              </svg>
             </button>
             <mat-error *ngIf="passwordForm.get('confirmPassword')?.invalid || passwordForm.hasError('passwordMismatch')">
               {{ getFormError(passwordForm, 'confirmPassword') }}
@@ -152,8 +180,11 @@
               mat-raised-button
               color="primary"
               type="submit"
-              [disabled]="passwordForm.invalid || isChangingPassword">
-              <mat-icon *ngIf="!isChangingPassword">key</mat-icon>
+              [disabled]="passwordForm.invalid || isChangingPassword"
+              aria-label="Change password">
+              <svg *ngIf="!isChangingPassword" class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path [attr.d]="getIconPath('key')" />
+              </svg>
               <mat-spinner *ngIf="isChangingPassword" diameter="20"></mat-spinner>
               <span *ngIf="!isChangingPassword">Change Password</span>
             </button>
@@ -166,7 +197,9 @@
     <mat-card class="settings-card danger-card">
       <mat-card-header>
         <mat-card-title>
-          <mat-icon>warning</mat-icon>
+          <svg class="title-icon danger-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path [attr.d]="getIconPath('warning')" />
+          </svg>
           Danger Zone
         </mat-card-title>
         <mat-card-subtitle>Irreversible actions</mat-card-subtitle>
@@ -184,8 +217,11 @@
           <button
             mat-raised-button
             color="warn"
-            (click)="onDeactivateAccount()">
-            <mat-icon>delete_forever</mat-icon>
+            (click)="onDeactivateAccount()"
+            aria-label="Deactivate account">
+            <svg class="button-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path [attr.d]="getIconPath('deleteForever')" />
+            </svg>
             Deactivate Account
           </button>
         </div>

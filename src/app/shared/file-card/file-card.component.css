@@ -5,6 +5,7 @@
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
+  overflow: hidden;
 
   &:hover {
     transform: translateY(-4px);
@@ -13,6 +14,10 @@
     .file-actions {
       opacity: 1;
     }
+  }
+
+  &:active {
+    transform: translateY(-2px);
   }
 }
 
@@ -23,18 +28,25 @@
   height: 120px;
   border-radius: 8px 8px 0 0;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: background 0.3s ease;
 }
 
 .file-icon {
-  font-size: 64px;
   width: 64px;
   height: 64px;
-  color: white;
+  fill: white;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+
+  .file-card:hover & {
+    transform: scale(1.1);
+  }
 }
 
 .file-content {
   flex: 1;
   padding: 16px !important;
+  min-height: 0;
 }
 
 .file-name {
@@ -45,6 +57,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.4;
 }
 
 .file-info {
@@ -60,12 +73,19 @@
   gap: 8px;
   font-size: 13px;
   color: #666;
+  min-height: 20px;
 
   .info-icon {
-    font-size: 16px;
     width: 16px;
     height: 16px;
-    color: #999;
+    fill: #999;
+    flex-shrink: 0;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -89,9 +109,10 @@
     gap: 4px;
 
     .chip-icon {
-      font-size: 14px;
       width: 14px;
       height: 14px;
+      fill: white;
+      flex-shrink: 0;
       margin-right: 2px;
     }
   }
@@ -105,21 +126,210 @@
   opacity: 0;
   transition: opacity 0.2s ease;
   gap: 4px;
+  flex-shrink: 0;
+
+  .action-icon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Responsive Design */
+
+/* Extra Small Devices (320px - 480px) */
+@media (max-width: 480px) {
+  .file-card {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .file-icon-container {
+    height: 90px;
+  }
+
+  .file-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .file-content {
+    padding: 12px !important;
+  }
+
+  .file-name {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .file-info-item {
+    font-size: 12px;
+    gap: 6px;
+
+    .info-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .file-status {
+    gap: 6px;
+
+    mat-chip {
+      height: 22px;
+      font-size: 10px;
+    }
+
+    .chip-icon {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .file-actions {
+    opacity: 1;
+    padding: 6px !important;
+    gap: 2px;
+
+    button {
+      min-width: 36px;
+      width: 36px;
+      height: 36px;
+      padding: 8px;
+    }
+
+    .action-icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+/* Small Devices (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
   .file-icon-container {
     height: 100px;
   }
 
   .file-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .file-content {
+    padding: 14px !important;
+  }
+
+  .file-name {
+    font-size: 15px;
   }
 
   .file-actions {
     opacity: 1;
+
+    .action-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+/* Medium Devices (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .file-icon-container {
+    height: 110px;
+  }
+
+  .file-icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Large Devices (1025px+) */
+@media (min-width: 1025px) {
+  .file-icon-container {
+    height: 120px;
+  }
+
+  .file-icon {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .file-card:hover {
+    transform: none;
+  }
+
+  .file-actions {
+    opacity: 1;
+
+    button {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  .file-card:active {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+}
+
+/* Landscape Orientation on Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .file-icon-container {
+    height: 80px;
+  }
+
+  .file-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .file-content {
+    padding: 10px !important;
+  }
+
+  .file-info {
+    gap: 6px;
+  }
+}
+
+/* High DPI / Retina Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .file-icon,
+  .info-icon,
+  .chip-icon,
+  .action-icon {
+    shape-rendering: geometricPrecision;
+  }
+}
+
+/* Reduce Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .file-card,
+  .file-icon,
+  .file-actions {
+    transition: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .file-card {
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .file-actions {
+    display: none;
+  }
+
+  .file-icon-container {
+    background: #ddd !important;
   }
 }

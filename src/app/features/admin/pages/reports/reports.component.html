@@ -1,3 +1,5 @@
+<!-- src/app/features/admin/pages/reports/reports.component.html -->
+
 <div class="reports-page">
   <!-- Page Header -->
   <div class="page-header">
@@ -174,25 +176,26 @@
       </div>
 
       <!-- Insights -->
-      <div class="insights-section" *ngIf="generatedReport?.data?.insights?.length && generatedReport.data.insights.length > 0">
-        <h4>Key Insights</h4>
-        <ul class="insights-list">
-          <li *ngFor="let insight of generatedReport.data.insights">
-            <mat-icon>lightbulb</mat-icon>
-            <span>{{ insight }}</span>
-          </li>
-        </ul>
-      </div>
+<div class="insights-section" *ngIf="generatedReport?.data?.insights && generatedReport.data.insights.length > 0">
+  <h4>Key Insights</h4>
+  <ul class="insights-list">
+    <li *ngFor="let insight of generatedReport.data.insights">
+      <mat-icon>lightbulb</mat-icon>
+      <span>{{ insight }}</span>
+    </li>
+  </ul>
+</div>
 
-      <!-- Recommendations -->
-      <div class="recommendations-section" *ngIf="generatedReport?.data?.recommendations?.length && generatedReport.data.recommendations.length > 0">
-        <ul class="recommendations-list">
-          <li *ngFor="let recommendation of generatedReport.data.recommendations">
-            <mat-icon>recommend</mat-icon>
-            <span>{{ recommendation }}</span>
-          </li>
-        </ul>
-      </div>
+<!-- Recommendations -->
+<div class="recommendations-section" *ngIf="generatedReport?.data?.recommendations && generatedReport.data.recommendations.length > 0">
+  <h4>Recommendations</h4>
+  <ul class="recommendations-list">
+    <li *ngFor="let recommendation of generatedReport.data.recommendations">
+      <mat-icon>recommend</mat-icon>
+      <span>{{ recommendation }}</span>
+    </li>
+  </ul>
+</div>
 
       <!-- Download Button -->
       <div class="download-action">
